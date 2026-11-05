@@ -144,6 +144,5 @@ public class ProductServiceImpl implements ProductService{
         product.setStatus(Status.OUT_OF_STOCK);
 
         productRepository.save(product);
-
     }
 }

@@ -42,7 +42,7 @@ public class KafkaTopologyConfig {
 
     @SuppressWarnings("unchecked")
     @Autowired
-    public void kafkaStream(StreamsBuilder builder) {
+    public void sagaKafkaStream(StreamsBuilder builder) {
 
         String debeziumInventoryTopic =
                 kafkaPropertyStorage.getTopics().getDebeziumInventoryTopic();
