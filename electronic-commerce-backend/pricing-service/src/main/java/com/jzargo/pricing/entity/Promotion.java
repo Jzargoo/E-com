@@ -7,7 +7,6 @@ import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Map;
@@ -42,4 +41,6 @@ public class Promotion {
     @JdbcTypeCode(SqlTypes.JSON)
     private Map<String, Object> conditions;
 
+    @OneToOne(mappedBy = "promotion")
+    private Campaign campaign;
 }

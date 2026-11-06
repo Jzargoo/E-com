@@ -11,7 +11,7 @@ CREATE TABLE campaign_enrollment(
     id             bigserial   PRIMARY KEY,
     campaign_id    bigint      NOT NULL REFERENCES campaign(id),
     product_id     bigint      NOT NULL,
-    shop_id        bigint      NOT NULL,
+    shop_id        int      NOT NULL,
     enrolled_at    timestamp   NOT NULL DEFAULT now(),
     UNIQUE(campaign_id, product_id, shop_id)
 );

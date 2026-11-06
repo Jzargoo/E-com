@@ -1,10 +1,7 @@
 package com.jzargo.pricing.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -15,12 +12,17 @@ import java.time.Instant;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class BasePriceHistory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private Long productId;
+    @Column(nullable = false)
     private BigDecimal price;
-    private Instant createdAt;
+    @Column(nullable = false)
+    @Builder.Default
+    private Instant createdAt = Instant.now();
 }
