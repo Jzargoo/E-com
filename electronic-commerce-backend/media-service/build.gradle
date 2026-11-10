@@ -11,6 +11,13 @@ group = 'com.jzargo'
 version = '0.0.1-SNAPSHOT'
 description = 'media-service'
 
+bootJar{
+    archiveFileName = "${rootProject.name}-${version}-application.jar"
+    layered {
+        enabled = true
+    }
+}
+
 def os = org.gradle.internal.os.OperatingSystem.current()
 def nativePlatform= os.isWindows() ? 'windows-x86_64' : os.isMacOsX() ? 'macosx-arm64' : 'linux-x86_64'
 

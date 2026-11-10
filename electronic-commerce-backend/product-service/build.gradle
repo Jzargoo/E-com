@@ -20,8 +20,12 @@ repositories {
     mavenLocal()
 }
 
-tasks.named('jar'){
-    archiveFileName= "application.jar"
+
+bootJar {
+    archiveFileName = "${rootProject.name}-${version}-application.jar"
+    layered {
+        enabled = true
+    }
 }
 
 ext {

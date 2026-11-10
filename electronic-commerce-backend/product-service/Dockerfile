@@ -1,20 +1,18 @@
-FROM openjdk:21-slim as build
+WORKDIR /application
 
-LABEL authors="jzargo"
+ARG JAVA_FILE=build/libs/*-application.jar
 
-WORKDIR application
+COPY ${JAVA_FILE} application.jar
 
-COPY build/libs/application.jar application.jar
+RUN java -Djarmode=layertools  -jar application.jar extract
 
-RUN java Djarmode=layertools -jar application.jar extract
+FROM amazoncorretto:21-alpine3.21-jdk
 
-FROM  openjdk:21-slim
+WORKDIR /application
 
-WORKDIR application
+COPY --from=build /application/dependencies/ ./
+COPY --from=build /application/spring-boot-loader/ ./
+COPY --from=build /application/snapshot-dependencies/ ./
+COPY --from=build /application/application/ ./
 
-COPY --from=build ./application/dependencies/ ./
-COPY --from=build ./application/spring-boot-loader/ ./
-COPY --from=build ./application/shapshot-dependencies/ ./
-COPY --from=build ./application/application/ ./
-
-ENTRYPOINT["java", "org.springframework.boot.loader.JarLauncher"]
+ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]

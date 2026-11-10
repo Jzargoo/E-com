@@ -23,6 +23,13 @@ ext {
     set('guavaVersion', "32.1.2-jre")
 }
 
+bootJar {
+    archiveFileName = "${rootProject.name}-${version}-application.jar"
+    layered {
+        enabled = true
+    }
+}
+
 dependencies {
     implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-server'
     implementation "com.google.guava:guava:${guavaVersion}"

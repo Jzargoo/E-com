@@ -1,8 +1,6 @@
 package com.jzargo.pricing.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,4 +12,8 @@ public class PromotionTarget {
     @Id
     private Long id;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    private Promotion promotion;
+
+    private Long productId;
 }
