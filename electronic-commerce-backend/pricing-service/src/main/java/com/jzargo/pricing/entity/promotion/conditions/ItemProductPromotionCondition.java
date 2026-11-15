@@ -1,0 +1,15 @@
+package com.jzargo.pricing.entity.promotion.conditions;
+
+import com.jzargo.pricing.dto.PromotionContext;
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+public class ItemProductPromotionCondition implements PromotionConditions{
+    private final int items;
+    private final long productId;
+
+    @Override
+    public boolean checkCondition(PromotionContext promotionContext) {
+        return promotionContext.getProductIdQuantity(productId) >= items;
+    }
+}

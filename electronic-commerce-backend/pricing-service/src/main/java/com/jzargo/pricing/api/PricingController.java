@@ -1,6 +1,5 @@
 package com.jzargo.pricing.api;
 
-import com.jzargo.pricing.repository.EffectivePriceRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

@@ -7,8 +7,6 @@ databaseChangeLog:
         - sqlFile:
             path: db/changelog/sqls/create_base_history_table.sql
         - sqlFile:
-            path: db/changelog/sqls/create_effective_price_table.sql
-        - sqlFile:
             path: db/changelog/sqls/create_promotion_table.sql
         - sqlFile:
             path: db/changelog/sqls/create_campaign_table.sql

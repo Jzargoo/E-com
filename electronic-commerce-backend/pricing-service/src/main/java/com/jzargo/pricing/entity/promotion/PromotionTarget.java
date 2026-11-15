@@ -1,4 +1,4 @@
-package com.jzargo.pricing.entity;
+package com.jzargo.pricing.entity.promotion;
 
 import jakarta.persistence.*;
 import lombok.Getter;
