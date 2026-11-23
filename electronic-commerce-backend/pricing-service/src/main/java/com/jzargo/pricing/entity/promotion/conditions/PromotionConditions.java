@@ -16,12 +16,24 @@ import com.jzargo.pricing.dto.PromotionContext;
                 value = MinOrderAmountPromotionCondition.class
         ),
         @JsonSubTypes.Type(
-                name = ConditionType.MIN_ORDER_AMOUNT_CONDITION,
-                value = MinOrderAmountPromotionCondition.class
+                name = ConditionType.CART_ITEMS_QUANTITY_CONDITION,
+                value = ItemCartQuantityPromotionCondition.class
         ),
         @JsonSubTypes.Type(
-                name = ConditionType.MIN_ORDER_AMOUNT_CONDITION,
-                value = MinOrderAmountPromotionCondition.class
+                name = ConditionType.SHOP_ITEMS_QUANTITY_CONDITION,
+                value = ItemShopQuantityPromotionCondition.class
+        ),
+        @JsonSubTypes.Type(
+                name = ConditionType.USER_SEGMENT_CONDITION,
+                value = UserSegmentPromotionCondition.class
+        ),
+        @JsonSubTypes.Type(
+                name = ConditionType.OR_CONDITION,
+                value = OrPromotionCondition.class
+        ),
+        @JsonSubTypes.Type(
+                name = ConditionType.AND_CONDITION,
+                value = AndPromotionCondition.class
         ),
         @JsonSubTypes.Type(
                 name = ConditionType.TIME_RANGE_CONDITION,

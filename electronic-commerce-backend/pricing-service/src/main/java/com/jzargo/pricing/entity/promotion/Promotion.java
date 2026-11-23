@@ -2,6 +2,7 @@ package com.jzargo.pricing.entity.promotion;
 
 
 import com.jzargo.pricing.entity.Campaign;
+import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.action.PromotionAction;
 import com.jzargo.pricing.entity.promotion.conditions.PromotionConditions;
 import jakarta.persistence.*;
@@ -24,15 +25,6 @@ public class Promotion {
 
     private String name;
 
-    @Enumerated(EnumType.STRING)
-    private PromotionType type;
-
-    @Enumerated(EnumType.STRING)
-    private PromotionScope scope;
-
-
-    private BigDecimal discountValue;
-
     private Integer priority;
 
     private Instant stoppedAt;
@@ -49,10 +41,25 @@ public class Promotion {
     private PromotionConditions conditions;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    private PromotionAction action;
+    private PromotionAction actions;
 
     @OneToOne(mappedBy = "promotion")
     private Campaign campaign;
+
+    @OneToOne(mappedBy = "promotion")
+    private ProductPromotionTarget productPromotionTarget;
+
+    @OneToOne(mappedBy = "promotion")
+    private ShopPromotionTarget shopPromotionTarget;
+
+    @Version
+    private long version;
+
+    @Enumerated(EnumType.STRING)
+    private Status status;
+
+    private BigDecimal budgetLimit;
+    private BigDecimal budgetUsed;
 }
 
 // PRICING ENGINE
@@ -75,8 +82,6 @@ public class Promotion {
 
 // the promotion of the same layer will be chosen by a priority. the most profitable for a customer will be chosen  if they equal
 
-// if NORMAL_MODE: a price for a next layer would be picked from a previous layer
-
-// if PARALLEL_MODE: a price for every layer would be picked from a base price.
+// a price for a next layer would be picked from a previous layer
 
 // Then Math.min(floor_price, base price - sum_of_every_layer)

@@ -11,8 +11,14 @@ CREATE TABLE promotion(
     CONSTRAINT ck_promotion_budget CHECK (budget_limit IS NULL OR budget_used <= budget_limit)
 );
 
-CREATE TABLE promotion_target(
-    promotion_id     bigint NOT NULL REFERENCES promotion(id) PRIMARY KEY,
-    target_type      varchar(50) NOT NULL,
-    target_value     json NOT NULL DEFAULT '{}'::json
+CREATE TABLE product_promotion_target(
+    id               bigserial PRIMARY KEY,
+    promotion_id     bigint NOT NULL REFERENCES promotion(id),
+    product_id       bigint NOT NULL
+);
+
+CREATE TABLE shop_promotion_target(
+                                id               bigserial PRIMARY KEY,
+                                promotion_id     bigint NOT NULL REFERENCES promotion(id),
+                                target_value     jsonb NOT NULL DEFAULT '{}'::jsonb
 );

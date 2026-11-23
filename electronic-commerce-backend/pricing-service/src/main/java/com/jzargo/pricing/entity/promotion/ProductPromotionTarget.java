@@ -1,15 +1,17 @@
 package com.jzargo.pricing.entity.promotion;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table
+@AllArgsConstructor
+@NoArgsConstructor
 @Setter
 @Getter
-public class PromotionTarget {
+public class ProductPromotionTarget {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @OneToOne(cascade = CascadeType.ALL)
