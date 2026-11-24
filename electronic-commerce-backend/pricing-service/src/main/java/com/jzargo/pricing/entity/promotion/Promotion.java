@@ -1,18 +1,22 @@
 package com.jzargo.pricing.entity.promotion;
 
 
+import com.jzargo.pricing.dto.PromotionContext;
 import com.jzargo.pricing.entity.Campaign;
 import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.action.PromotionAction;
 import com.jzargo.pricing.entity.promotion.conditions.PromotionConditions;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Arrays;
+import java.util.Comparator;
 
 @Getter
 @Setter
@@ -60,6 +64,35 @@ public class Promotion {
 
     private BigDecimal budgetLimit;
     private BigDecimal budgetUsed;
+
+    @RequiredArgsConstructor
+    public static class PromotionComparator implements Comparator<Promotion> {
+        private final PromotionContext context;
+        private final BigDecimal basePrice;
+
+        @Override
+        public int compare(Promotion first, Promotion second) {
+
+            if (first.getPriority().equals(second.getPriority())) {
+                return
+                        first.getActions()
+                                .calculatePromotionPrice(basePrice, context)
+                                .subtract(
+                                        second.getActions()
+                                                .calculatePromotionPrice(basePrice, context)
+                                ).signum();
+            }
+
+            return first.getPriority() - second.getPriority();
+
+        }
+
+        public Promotion findMax(Promotion... promotions) {
+            return Arrays.stream(promotions)
+                    .max(this)
+                    .orElse(null);
+        }
+    }
 }
 
 // PRICING ENGINE

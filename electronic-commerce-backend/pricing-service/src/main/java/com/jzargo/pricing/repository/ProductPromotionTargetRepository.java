@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface PromotionTargetRepository extends JpaRepository<ProductPromotionTarget, Long> {
+public interface ProductPromotionTargetRepository extends JpaRepository<ProductPromotionTarget, Long> {
     List<ProductPromotionTarget> findAllByProductId(Long productId);
 }

@@ -4,6 +4,9 @@ import com.jzargo.pricing.entity.CampaignEnrollment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface CampaignEnrollmentRepository extends JpaRepository<CampaignEnrollment, Long> {
+    Optional<CampaignEnrollment> findByProductId(Long productId);
 }

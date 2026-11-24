@@ -1,0 +1,93 @@
+package com.jzargo.pricing.service;
+
+import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.entity.BasePriceHistory;
+import com.jzargo.pricing.entity.Campaign;
+import com.jzargo.pricing.entity.CampaignEnrollment;
+import com.jzargo.pricing.entity.promotion.ProductPromotionTarget;
+import com.jzargo.pricing.entity.promotion.Promotion;
+import com.jzargo.pricing.entity.promotion.ShopPromotionTarget;
+import com.jzargo.pricing.repository.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+
+@Service
+@RequiredArgsConstructor
+public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
+
+
+    private final ProductPromotionTargetRepository productPromotionTargetRepository;
+    private final BasePriceHistoryRepository basePriceHistoryRepository;
+    private final ShopPromotionTargetRepository shopPromotionTargetRepository;
+    private final CampaignRepository campaignRepository;
+    private final CampaignEnrollmentRepository campaignEnrollmentRepository;
+
+    @Override
+    public Promotion findTheMostBenefitableByProductId(PromotionContext promotionContext, Long productId) {
+        var basePrice = findProductBasePrice(productId);
+
+        return productPromotionTargetRepository.findAllByProductId(productId)
+                .stream()
+                .map(ProductPromotionTarget::getPromotion)
+                .filter(
+                        promotion -> promotion.getConditions().checkCondition(promotionContext)
+                )
+                .max(
+                        new Promotion.PromotionComparator(promotionContext, basePrice)
+                ).orElseThrow();
+    }
+
+    @Override
+    public BigDecimal findProductBasePrice(Long productId) {
+        return basePriceHistoryRepository.findAllByProductId(productId)
+                .stream()
+                .max(
+                        (first, second) -> {
+
+                            if (first.getCreatedAt().isAfter(second.getCreatedAt())) {
+
+                                return 1;
+
+                            } else if (first.getCreatedAt().isBefore(second.getCreatedAt())) {
+
+                                return -1;
+
+                            }
+
+                            return 0;
+                        }
+                ).map(BasePriceHistory::getPrice)
+                .orElseThrow();
+    }
+
+
+
+    @Override
+    public Promotion findTheMostBenefitableByShopId(PromotionContext promotionContext, Integer shopId, Long productId) {
+        var basePrice = findProductBasePrice(productId);
+
+        return shopPromotionTargetRepository.findAllByShopId(shopId)
+                .stream()
+                .map(ShopPromotionTarget::getPromotion)
+                .filter(
+                        promotion -> promotion.getConditions().checkCondition(promotionContext)
+                )
+                .max(
+                        new Promotion.PromotionComparator(promotionContext, basePrice)
+                ).orElseThrow();
+    }
+
+
+    @Override
+    public Promotion findCampaignByProductId(PromotionContext promotionContext, Long productId) {
+        return campaignEnrollmentRepository.findByProductId(productId)
+                .map(CampaignEnrollment::getCampaign)
+                .map(Campaign::getPromotion)
+                .filter(
+                        promotion -> promotion.getConditions().checkCondition(promotionContext)
+                )
+                .orElseThrow();
+    }
+}

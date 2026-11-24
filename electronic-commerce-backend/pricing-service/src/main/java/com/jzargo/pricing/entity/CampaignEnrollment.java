@@ -19,7 +19,7 @@ public class CampaignEnrollment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, updatable = false)
+    @Column(nullable = false, updatable = false, unique = true)
     private Long productId;
 
     @Column(nullable = false, updatable = false)

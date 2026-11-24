@@ -46,7 +46,6 @@ public class PromotionContext {
     public static class PricingItem {
         private Long skuId;
         private Integer shopId;
-        private BigDecimal basePrice;
         private int quantity;
     }
 
@@ -58,12 +57,4 @@ public class PromotionContext {
         private boolean isVIP;
     }
 
-    public BigDecimal getBasePrice() {
-        return items.stream()
-                .map(
-                        pricingItem ->
-                                pricingItem.getBasePrice().multiply(new BigDecimal(pricingItem.getQuantity()))
-                )
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-    }
 }
