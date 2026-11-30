@@ -36,8 +36,8 @@ import com.jzargo.pricing.dto.PromotionContext;
                 value = AndPromotionCondition.class
         ),
         @JsonSubTypes.Type(
-                name = ConditionType.TIME_RANGE_CONDITION,
-                value = TimeRangePromotionCondition.class
+                name = ConditionType.PRODUCT_ITEMS_QUANTITY_CONDITION,
+                value = ItemProductPromotionCondition.class
         )
 })
 @FunctionalInterface

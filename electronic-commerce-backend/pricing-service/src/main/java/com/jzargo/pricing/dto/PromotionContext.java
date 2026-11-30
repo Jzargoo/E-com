@@ -17,6 +17,7 @@ public class PromotionContext {
     private UserContext user;
     private LocalTime time;
     private String promoCode;
+    private BigDecimal actualPrice;
 
     public Integer getAllItemsQuantity() {
         return items.stream().map(PricingItem::getQuantity)

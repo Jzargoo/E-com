@@ -22,5 +22,4 @@ public class PromoCode {
     private Long usageLimit;
     @Builder.Default
     private Long usedCount = 0L;
-
 }

@@ -12,7 +12,6 @@ public class ConditionType {
     public static final String CART_ITEMS_QUANTITY_CONDITION = "CART_ITEMS_QUANTITY_CONDITION";
     public static final String SHOP_ITEMS_QUANTITY_CONDITION = "SHOP_ITEMS_QUANTITY_CONDITION";
     public static final String USER_SEGMENT_CONDITION = "USER_SEGMENT_CONDITION";
-    public static final String TIME_RANGE_CONDITION = "TIME_RANGE_CONDITION";
     public static final String OR_CONDITION = "OR_CONDITION";
     public static final String AND_CONDITION = "AND_CONDITION";
 

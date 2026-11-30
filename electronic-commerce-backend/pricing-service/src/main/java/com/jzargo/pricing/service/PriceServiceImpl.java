@@ -35,6 +35,7 @@ public class PriceServiceImpl implements PriceService {
     public BigDecimal calculatePrice(PromotionContext context) {
         Layer1Result result = calculateLayer1(context);
 
+        return  result.subtotalAfterLayer1();
     }
 
     private Layer1Result calculateLayer1(PromotionContext context) {
