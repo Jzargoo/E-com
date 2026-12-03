@@ -20,6 +20,9 @@ public class BasePriceHistory {
 
     @Column(nullable = false)
     private Long productId;
+
+    private Integer shopId;
+
     @Column(nullable = false)
     private BigDecimal price;
     @Column(nullable = false)
