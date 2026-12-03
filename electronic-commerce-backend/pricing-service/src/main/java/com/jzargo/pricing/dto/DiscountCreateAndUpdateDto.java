@@ -20,4 +20,5 @@ public class DiscountCreateAndUpdateDto {
     private Integer priority;
     private Instant endTime;
     private BigDecimal budgetLimit;
+    private PromotionType type;
 }

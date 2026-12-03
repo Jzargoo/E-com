@@ -7,9 +7,7 @@ import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.action.PromotionAction;
 import com.jzargo.pricing.entity.promotion.conditions.PromotionConditions;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -22,6 +20,9 @@ import java.util.Comparator;
 @Setter
 @Entity
 @Table
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Promotion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -47,23 +48,40 @@ public class Promotion {
     @JdbcTypeCode(SqlTypes.JSON)
     private PromotionAction actions;
 
-    @OneToOne(mappedBy = "promotion")
+    @OneToOne(mappedBy = "promotion", cascade = CascadeType.ALL)
     private Campaign campaign;
 
-    @OneToOne(mappedBy = "promotion")
+    @OneToOne(mappedBy = "promotion", cascade = CascadeType.ALL)
     private ProductPromotionTarget productPromotionTarget;
 
-    @OneToOne(mappedBy = "promotion")
+    @OneToOne(mappedBy = "promotion", cascade = CascadeType.ALL)
     private ShopPromotionTarget shopPromotionTarget;
 
     @Version
-    private long version;
+    @Builder.Default
+    private long version = 0L;
 
     @Enumerated(EnumType.STRING)
     private Status status;
 
     private BigDecimal budgetLimit;
     private BigDecimal budgetUsed;
+
+
+    public void setProductPromotionTarget(ProductPromotionTarget productPromotionTarget) {
+        this.productPromotionTarget = productPromotionTarget;
+        productPromotionTarget.setPromotion(this);
+    }
+
+    public void setShopPromotionTarget(ShopPromotionTarget shopPromotionTarget) {
+        this.shopPromotionTarget = shopPromotionTarget;
+        shopPromotionTarget.setPromotion(this);
+    }
+
+    public void setCampaign(Campaign campaign) {
+        this.campaign = campaign;
+        campaign.setPromotion(this);
+    }
 
     @RequiredArgsConstructor
     public static class PromotionComparator implements Comparator<Promotion> {

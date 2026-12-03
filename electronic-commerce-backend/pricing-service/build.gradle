@@ -22,6 +22,7 @@ bootJar{
 
 repositories {
 	mavenCentral()
+	mavenLocal()
 }
 
 ext {
@@ -47,6 +48,8 @@ dependencies {
 	testCompileOnly 'org.projectlombok:lombok'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	implementation 'com.jzargo:common:0.0.1-SNAPSHOT'
 }
 
 dependencyManagement {

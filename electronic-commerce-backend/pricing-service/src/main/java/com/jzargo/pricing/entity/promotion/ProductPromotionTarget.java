@@ -7,6 +7,7 @@ import lombok.*;
 @Table
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Setter
 @Getter
 public class ProductPromotionTarget {
@@ -18,4 +19,6 @@ public class ProductPromotionTarget {
     private Promotion promotion;
 
     private Long productId;
+
+    private Integer shopId;
 }

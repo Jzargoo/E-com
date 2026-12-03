@@ -14,7 +14,8 @@ CREATE TABLE promotion(
 CREATE TABLE product_promotion_target(
     id               bigserial PRIMARY KEY,
     promotion_id     bigint NOT NULL REFERENCES promotion(id),
-    product_id       bigint NOT NULL
+    product_id       bigint NOT NULL,
+    shop_id          int NOT NULL
 );
 
 CREATE TABLE shop_promotion_target(
