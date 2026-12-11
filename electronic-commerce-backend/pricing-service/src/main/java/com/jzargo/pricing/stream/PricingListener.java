@@ -1,0 +1,53 @@
+package com.jzargo.pricing.stream;
+
+import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.command.createProductSaga.PricingCommand;
+import com.jzargo.pricing.helper.GlobalLogger;
+import com.jzargo.pricing.repository.MessageRepository;
+import com.jzargo.pricing.service.BasePriceService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.messaging.Message;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.function.Consumer;
+
+@Configuration
+@RequiredArgsConstructor
+public class PricingListener {
+
+    private final BasePriceService basePriceService;
+    private final MessageRepository messageRepository;
+
+    @Bean
+    @Transactional
+    Consumer<Message<PricingCommand>> processPricingCommand() {
+        return pricingCommand -> {
+
+            String ik = (String) pricingCommand.getHeaders().get(KafkaCustomHeaders.IDEMPOTENCY_KEY);
+
+            if (messageRepository.existsByMessageId(ik)) {
+                GlobalLogger.logRepeatedMessage(ik);
+                return;
+            }
+
+            PricingCommand payload = pricingCommand.getPayload();
+
+            basePriceService.publishBasePrice(payload);
+
+            messageRepository.save(
+                    com.jzargo.pricing.entity.Message.builder()
+                            .messageId(ik)
+                            .createdAt(Instant.now())
+                            .build()
+            );
+
+            GlobalLogger.logCreatedCommand(
+                    payload.getProductId()
+            );
+
+        };
+    }
+}

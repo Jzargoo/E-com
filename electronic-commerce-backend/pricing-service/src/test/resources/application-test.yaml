@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    function:
+      definition: processPricingCommand
+    discovery:
+      enabled: false
+    config:
+      enabled: false
+  datasource:
+    driver-class-name: org.h2.Driver
+    password:
+    username: sa
+    url: jdbc:h2:mem:testdb

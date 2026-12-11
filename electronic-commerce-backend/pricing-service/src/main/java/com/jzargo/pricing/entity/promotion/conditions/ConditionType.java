@@ -1,11 +1,10 @@
 package com.jzargo.pricing.entity.promotion.conditions;
 
-import lombok.AllArgsConstructor;
+
+import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
-
-@AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ConditionType {
     public static final String MIN_ORDER_AMOUNT_CONDITION = "MIN_ORDER_AMOUNT_CONDITION";
     public static final String PRODUCT_ITEMS_QUANTITY_CONDITION = "PRODUCT_ITEMS_QUANTITY_CONDITION";
