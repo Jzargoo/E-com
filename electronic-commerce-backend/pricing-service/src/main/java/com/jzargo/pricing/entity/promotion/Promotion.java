@@ -6,6 +6,7 @@ import com.jzargo.pricing.entity.Campaign;
 import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.action.PromotionAction;
 import com.jzargo.pricing.entity.promotion.conditions.PromotionConditions;
+import com.jzargo.pricing.entity.promotion.conditions.TruePromotionCondition;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -13,8 +14,10 @@ import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Objects;
 
 @Getter
 @Setter
@@ -23,6 +26,7 @@ import java.util.Comparator;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@ToString(exclude = {"shopPromotionTarget", "productPromotionTarget", "campaign"})
 public class Promotion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,7 +36,8 @@ public class Promotion {
 
     private Integer priority;
 
-    private Instant stoppedAt;
+    @Builder.Default
+    private Instant stoppedAt = Instant.now().plus(1, ChronoUnit.DAYS);
 
     //{
     //  "type": OR,
@@ -43,7 +48,8 @@ public class Promotion {
     //  ]
     //}
     @JdbcTypeCode(SqlTypes.JSON)
-    private PromotionConditions conditions;
+    @Builder.Default
+    private PromotionConditions conditions = new TruePromotionCondition();
 
     @JdbcTypeCode(SqlTypes.JSON)
     private PromotionAction actions;
@@ -62,10 +68,13 @@ public class Promotion {
     private long version = 0L;
 
     @Enumerated(EnumType.STRING)
-    private Status status;
+    @Builder.Default
+    private Status status = Status.ACTIVE;
 
     private BigDecimal budgetLimit;
-    private BigDecimal budgetUsed;
+
+    @Builder.Default
+    private BigDecimal budgetUsed = BigDecimal.ZERO;
 
 
     public void setProductPromotionTarget(ProductPromotionTarget productPromotionTarget) {
@@ -91,22 +100,22 @@ public class Promotion {
         @Override
         public int compare(Promotion first, Promotion second) {
 
-            if (first.getPriority().equals(second.getPriority())) {
-                return
-                        first.getActions()
-                                .calculatePromotionPrice(basePrice, context)
-                                .subtract(
-                                        second.getActions()
-                                                .calculatePromotionPrice(basePrice, context)
-                                ).signum();
+            int byPriority = Integer.compare(first.getPriority(), second.getPriority());
+
+            if (byPriority != 0) {
+                return byPriority;
             }
 
-            return first.getPriority() - second.getPriority();
+            BigDecimal firstPrice = first.getActions().calculatePromotionPrice(basePrice, context);
+            BigDecimal secondPrice = second.getActions().calculatePromotionPrice(basePrice, context);
+
+            return secondPrice.compareTo(firstPrice);
 
         }
 
         public Promotion findMax(Promotion... promotions) {
             return Arrays.stream(promotions)
+                    .filter(Objects::nonNull)
                     .max(this)
                     .orElse(null);
         }

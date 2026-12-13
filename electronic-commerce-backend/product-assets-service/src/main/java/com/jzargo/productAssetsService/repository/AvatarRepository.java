@@ -10,4 +10,6 @@ import reactor.core.publisher.Mono;
 @Repository
 public interface AvatarRepository extends R2dbcRepository<Avatar,Long> {
     Mono<Avatar> findByProductAssetsId(Long productAssetsId);
+
+    Mono<Void> deleteAllByProductAssetsId(Long productAssetsId);
 }

@@ -3,6 +3,7 @@ package com.jzargo.productAssetsService.service;
 import com.jzargo.productAssetsService.entity.ProductAssets;
 import com.jzargo.productAssetsService.exception.AssetNotFoundException;
 import com.jzargo.productAssetsService.exception.AssetsAlreadyExistsException;
+import com.jzargo.productAssetsService.repository.AvatarRepository;
 import com.jzargo.productAssetsService.repository.MediaContentRepository;
 import com.jzargo.productAssetsService.repository.ProductAssetsRepository;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,12 @@ public class AssetsServiceImpl implements AssetsService{
 
     private final ProductAssetsRepository productAssetsRepository;
     private final MediaContentRepository mediaContentRepository;
+    private final AvatarRepository avatarRepository;
 
-    public AssetsServiceImpl(ProductAssetsRepository productAssetsRepository, MediaContentRepository mediaContentRepository) {
+    public AssetsServiceImpl(ProductAssetsRepository productAssetsRepository, MediaContentRepository mediaContentRepository, AvatarRepository avatarRepository) {
         this.productAssetsRepository = productAssetsRepository;
         this.mediaContentRepository = mediaContentRepository;
+        this.avatarRepository = avatarRepository;
     }
 
     @Override
@@ -34,9 +37,9 @@ public class AssetsServiceImpl implements AssetsService{
                         productAssets ->
                                 mediaContentRepository
 
-                                        .findAllByProductAssetsId(productAssets.getId())
+                                        .deleteAllByProductAssetsId(productAssets.getId())
 
-                                        .flatMap(mediaContentRepository::delete)
+                                        .then(avatarRepository.deleteAllByProductAssetsId(productAssets.getId()))
 
                                         .then(productAssetsRepository.delete(productAssets))
                 );

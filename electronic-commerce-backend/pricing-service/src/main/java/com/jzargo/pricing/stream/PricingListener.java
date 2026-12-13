@@ -12,6 +12,7 @@ import org.springframework.messaging.Message;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.function.Consumer;
 
 @Configuration
@@ -26,7 +27,9 @@ public class PricingListener {
     Consumer<Message<PricingCommand>> processPricingCommand() {
         return pricingCommand -> {
 
-            String ik = (String) pricingCommand.getHeaders().get(KafkaCustomHeaders.IDEMPOTENCY_KEY);
+            String ik = Arrays.toString((
+                    (byte[]) pricingCommand.getHeaders().get(KafkaCustomHeaders.IDEMPOTENCY_KEY)
+            ));
 
             if (messageRepository.existsByMessageId(ik)) {
                 GlobalLogger.logRepeatedMessage(ik);

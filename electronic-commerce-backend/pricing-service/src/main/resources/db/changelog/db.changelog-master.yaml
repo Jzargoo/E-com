@@ -14,3 +14,10 @@ databaseChangeLog:
             path: db/changelog/sqls/create_promo_code_table.sql
         - sqlFile:
             path: db/changelog/sqls/create_redemption_table.sql
+  - changeSet:
+      id: 1
+      author: jzargo
+      comment: "Added message table"
+      changes:
+        - sqlFile:
+            path: db/changelog/sqls/create_message_table.sql

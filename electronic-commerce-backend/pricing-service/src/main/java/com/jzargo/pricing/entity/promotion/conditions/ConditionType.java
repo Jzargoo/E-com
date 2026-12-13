@@ -13,5 +13,6 @@ public class ConditionType {
     public static final String USER_SEGMENT_CONDITION = "USER_SEGMENT_CONDITION";
     public static final String OR_CONDITION = "OR_CONDITION";
     public static final String AND_CONDITION = "AND_CONDITION";
-
+    public static final String FALSE_CONDITION = "FALSE_CONDITION";
+    public static final String TRUE_CONDITION = "TRUE_CONDITION";
 }

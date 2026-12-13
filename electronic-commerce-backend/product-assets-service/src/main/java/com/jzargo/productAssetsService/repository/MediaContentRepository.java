@@ -25,4 +25,6 @@ public interface MediaContentRepository extends R2dbcRepository<MediaContent, Lo
     Flux<MediaContent> findAllByProductAssetsId(Long id);
 
     Mono<MediaContent> findByProductAssetsId(Long productAssetsId);
+
+    Mono<Void> deleteAllByProductAssetsId(Long productAssetsId);
 }

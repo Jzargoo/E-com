@@ -52,9 +52,15 @@ public class DebeziumMessageParser extends DebeziumParser {
             case PENDING_PRICE -> {
                 BigDecimal price = (BigDecimal) after.get("price");
 
+                Number shop_nid= (Number) after.get("shop_id");
+
+                Integer shopId = shop_nid.intValue();
+
+
                 yield new PricingCommand(
                         id,
-                        price.doubleValue()
+                        price,
+                        shopId
                 );
             }
 

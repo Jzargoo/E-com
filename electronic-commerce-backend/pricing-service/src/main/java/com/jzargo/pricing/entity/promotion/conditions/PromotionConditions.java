@@ -38,6 +38,14 @@ import com.jzargo.pricing.dto.PromotionContext;
         @JsonSubTypes.Type(
                 name = ConditionType.PRODUCT_ITEMS_QUANTITY_CONDITION,
                 value = ItemProductPromotionCondition.class
+        ),
+        @JsonSubTypes.Type(
+                name = ConditionType.FALSE_CONDITION,
+                value = FalsePromotionCondition.class
+        ),
+        @JsonSubTypes.Type(
+                name = ConditionType.TRUE_CONDITION,
+                value = TruePromotionCondition.class
         )
 })
 @FunctionalInterface

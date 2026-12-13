@@ -64,23 +64,20 @@ public class SagaProductCreationImpl implements SagaProductCreation {
     @Override
     @Transactional
     public void createdPriceEntry(Long productId) throws SagaEntityNotFoundException {
+
         updateStep(productId, Optional.empty(),SagaStep.FINISHED, SagaStep.PENDING_PRICE);
+
+        SagaProductEntity sagaProductEntity = sagaProductCreationRepository
+                .findById(productId)
+                .orElseThrow(SagaEntityNotFoundException::new);
+
+        sagaProductCreationRepository.save(sagaProductEntity);
     }
 
     @Override
     @Transactional
     public void createdAssetsEntry(Long productId) throws SagaEntityNotFoundException {
         updateStep(productId, Optional.empty(),SagaStep.PENDING_PRICE, SagaStep.PENDING_ASSETS);
-
-        SagaProductEntity sagaProductEntity = sagaProductCreationRepository
-                .findById(productId)
-                .orElseThrow(SagaEntityNotFoundException::new);
-
-        sagaProductEntity.setStatus(
-                SagaStatus.COMPLETED
-        );
-
-        sagaProductCreationRepository.save(sagaProductEntity);
 
     }
 

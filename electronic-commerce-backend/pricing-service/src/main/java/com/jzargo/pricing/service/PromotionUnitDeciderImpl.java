@@ -4,6 +4,7 @@ import com.jzargo.pricing.dto.PromotionContext;
 import com.jzargo.pricing.entity.BasePriceHistory;
 import com.jzargo.pricing.entity.Campaign;
 import com.jzargo.pricing.entity.CampaignEnrollment;
+import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.ProductPromotionTarget;
 import com.jzargo.pricing.entity.promotion.Promotion;
 import com.jzargo.pricing.entity.promotion.ShopPromotionTarget;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 
 @Service
 @RequiredArgsConstructor
@@ -21,7 +23,6 @@ public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
     private final ProductPromotionTargetRepository productPromotionTargetRepository;
     private final BasePriceHistoryRepository basePriceHistoryRepository;
     private final ShopPromotionTargetRepository shopPromotionTargetRepository;
-    private final CampaignRepository campaignRepository;
     private final CampaignEnrollmentRepository campaignEnrollmentRepository;
 
     @Override
@@ -34,9 +35,15 @@ public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
                 .filter(
                         promotion -> promotion.getConditions().checkCondition(promotionContext)
                 )
+                .filter(
+                        promotion -> Instant.now().isBefore(promotion.getStoppedAt())
+                )
+                .filter(
+                        promotion -> Status.ACTIVE.equals(promotion.getStatus())
+                )
                 .max(
                         new Promotion.PromotionComparator(promotionContext, basePrice)
-                ).orElseThrow();
+                ).orElse(null);
     }
 
     @Override
@@ -76,7 +83,7 @@ public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
                 )
                 .max(
                         new Promotion.PromotionComparator(promotionContext, basePrice)
-                ).orElseThrow();
+                ).orElse(null);
     }
 
 
@@ -88,6 +95,6 @@ public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
                 .filter(
                         promotion -> promotion.getConditions().checkCondition(promotionContext)
                 )
-                .orElseThrow();
+                .orElse(null);
     }
 }

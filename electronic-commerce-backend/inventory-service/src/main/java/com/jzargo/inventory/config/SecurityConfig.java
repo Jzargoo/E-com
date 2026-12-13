@@ -25,7 +25,7 @@ public class SecurityConfig {
 
                 .oauth2ResourceServer(
                         (serverConfigurer) ->
-                                serverConfigurer.t(Customizer.withDefaults())
+                                serverConfigurer.jwt(Customizer.withDefaults())
                 )
 
 

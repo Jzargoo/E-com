@@ -4,11 +4,25 @@ import com.jzargo.pricing.dto.PromotionContext;
 import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
-@RequiredArgsConstructor
 public class PercentagePromotionAction implements PromotionAction {
     private final BigDecimal promotionPercentage;
     private final BigDecimal floorPrice;
+
+    public PercentagePromotionAction(BigDecimal promotionPercentageValue, BigDecimal floorPrice) {
+        if (
+                promotionPercentageValue.compareTo(new BigDecimal(0)) <= 0 ||
+                        promotionPercentageValue.compareTo(new BigDecimal(100)) > 0
+
+        ) {
+            throw new IllegalArgumentException("Promotion percentage must be greater than or equal to 0 or less than 100");
+        }
+
+        this.promotionPercentage = promotionPercentageValue.divide(BigDecimal.valueOf(100), RoundingMode.HALF_UP);
+        this.floorPrice = floorPrice;
+
+    }
 
     @Override
     public BigDecimal calculatePromotionPrice(BigDecimal price,  PromotionContext context) {
