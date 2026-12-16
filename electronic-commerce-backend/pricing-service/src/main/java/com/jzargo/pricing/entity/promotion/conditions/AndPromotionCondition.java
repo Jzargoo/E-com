@@ -3,12 +3,14 @@ package com.jzargo.pricing.entity.promotion.conditions;
 
 import com.jzargo.pricing.dto.PromotionContext;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Arrays;
 
 @Data
+@NoArgsConstructor
 public class AndPromotionCondition implements PromotionConditions {
-    private final PromotionConditions[] promotionConditions;
+    private PromotionConditions[] promotionConditions;
 
 
     public AndPromotionCondition(PromotionConditions... conditions) {

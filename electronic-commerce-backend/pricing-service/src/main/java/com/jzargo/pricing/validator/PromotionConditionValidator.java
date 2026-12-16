@@ -6,7 +6,7 @@ import jakarta.validation.ValidationException;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-public class PromotionConditionValidation {
+public class PromotionConditionValidator {
 
     public static void validatePromotionCondition(
             PromotionConditions promotionConditions, Long expectedProductId, Integer expectedShopId

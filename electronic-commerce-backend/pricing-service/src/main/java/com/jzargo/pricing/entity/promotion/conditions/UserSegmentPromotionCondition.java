@@ -1,9 +1,9 @@
 package com.jzargo.pricing.entity.promotion.conditions;
 
 import com.jzargo.pricing.dto.PromotionContext;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
 public class UserSegmentPromotionCondition implements PromotionConditions{
 
     @Override

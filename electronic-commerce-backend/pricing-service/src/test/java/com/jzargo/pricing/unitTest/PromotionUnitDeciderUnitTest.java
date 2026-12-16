@@ -41,7 +41,7 @@ public class PromotionUnitDeciderUnitTest {
     @Test
     public void test_findTheMostBenefitableByProductId(){
 
-        Promotion p1 = basePromotion("Discount on 10%", 1, Status.ACTIVE, "40000");
+        Promotion p1 = basePromotion(1, Status.ACTIVE, "40000");
 
         ProductPromotionTarget target1 = ProductPromotionTarget.builder()
                 .productId(100L)
@@ -57,7 +57,7 @@ public class PromotionUnitDeciderUnitTest {
 
         p1.setProductPromotionTarget(target1);
 
-        Promotion p2 = basePromotion("Discount on 1000 of currency", 1, Status.ACTIVE, "20000");
+        Promotion p2 = basePromotion(1, Status.ACTIVE, "20000");
 
         p2.setActions(
                 new FixedPromotionAction(new BigDecimal(1000),  new BigDecimal(100))
@@ -70,7 +70,7 @@ public class PromotionUnitDeciderUnitTest {
 
         p2.setProductPromotionTarget(target2);
 
-        Promotion p3 = basePromotion("Stopped discount on 5000 of currency", 1, Status.ARCHIVED, "10000");
+        Promotion p3 = basePromotion(1, Status.ARCHIVED, "10000");
 
         p3.setStoppedAt(Instant.now());
 
@@ -86,7 +86,7 @@ public class PromotionUnitDeciderUnitTest {
             new FixedPromotionAction(new BigDecimal(5000),  new BigDecimal(100))
         );
 
-        Promotion p4 = basePromotion("Composite discount on 40% and 1000", 1, Status.ACTIVE, "10000");
+        Promotion p4 = basePromotion(1, Status.ACTIVE, "10000");
 
         p4.setConditions(
                 new FalsePromotionCondition()
@@ -214,9 +214,8 @@ public class PromotionUnitDeciderUnitTest {
 
 
 
-    private Promotion basePromotion(String name, int priority, Status status, String budgetLimit) {
+    private Promotion basePromotion(int priority, Status status, String budgetLimit) {
         return Promotion.builder()
-                .name(name)
                 .priority(priority)
                 .status(status)
                 .budgetLimit(new BigDecimal(budgetLimit))

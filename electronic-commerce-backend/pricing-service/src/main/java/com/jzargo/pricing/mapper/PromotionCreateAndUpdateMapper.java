@@ -15,7 +15,6 @@ public class PromotionCreateAndUpdateMapper implements Mapper<DiscountCreateAndU
     @Override
     public Promotion map(DiscountCreateAndUpdateDto from) {
         return Promotion.builder()
-                .name(from.getName())
                 .actions(from.getActions())
                 .budgetUsed(BigDecimal.ZERO)
                 .budgetLimit(from.getBudgetLimit())

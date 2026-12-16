@@ -16,7 +16,6 @@ public class DiscountCreateAndUpdateDto {
     private PromotionAction actions;
     private PromotionConditions conditions;
     private Long productId;
-    private String name;
     private Integer priority;
     private Instant endTime;
     private BigDecimal budgetLimit;

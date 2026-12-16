@@ -1,14 +1,19 @@
 package com.jzargo.pricing.entity.promotion.action;
 
 import com.jzargo.pricing.dto.PromotionContext;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+@Data
+@NoArgsConstructor
 public class PercentagePromotionAction implements PromotionAction {
-    private final BigDecimal promotionPercentage;
-    private final BigDecimal floorPrice;
+    private BigDecimal promotionPercentage;
+    private BigDecimal floorPrice;
 
     public PercentagePromotionAction(BigDecimal promotionPercentageValue, BigDecimal floorPrice) {
         if (

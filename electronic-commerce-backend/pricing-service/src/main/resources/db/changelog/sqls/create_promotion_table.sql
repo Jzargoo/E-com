@@ -21,5 +21,5 @@ CREATE TABLE product_promotion_target(
 CREATE TABLE shop_promotion_target(
                                 id               bigserial PRIMARY KEY,
                                 promotion_id     bigint NOT NULL REFERENCES promotion(id),
-                                target_value     jsonb NOT NULL DEFAULT '{}'::jsonb
+                                shop_id          int NOT NULL
 );

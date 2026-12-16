@@ -32,11 +32,10 @@ public class Promotion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
-
     private Integer priority;
 
     @Builder.Default
+    @Column(name="ends_at")
     private Instant stoppedAt = Instant.now().plus(1, ChronoUnit.DAYS);
 
     //{

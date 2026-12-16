@@ -7,12 +7,14 @@ import com.jzargo.pricing.entity.promotion.ShopPromotionTarget;
 import com.jzargo.pricing.exception.ShopDoesNotOwnDiscount;
 import com.jzargo.pricing.mapper.PromotionCreateAndUpdateMapper;
 import com.jzargo.pricing.repository.PromotionRepository;
-import com.jzargo.pricing.validator.PromotionConditionValidation;
+import com.jzargo.pricing.validator.PromotionConditionValidator;
 import jakarta.validation.ValidationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 @Service
+@Transactional(readOnly=true)
 public class PromotionServiceImpl implements PromotionService {
     private final PromotionCreateAndUpdateMapper promotionCreateAndUpdateMapper;
     private final PromotionRepository promotionRepository;
@@ -23,10 +25,12 @@ public class PromotionServiceImpl implements PromotionService {
     }
 
     @Override
-    public Long addDiscount(DiscountCreateAndUpdateDto request, Integer shopId) throws ValidationException {
+    @Transactional
+    public Long addDiscount(
+            DiscountCreateAndUpdateDto request, Integer shopId
+    ) throws ValidationException {
 
-        PromotionConditionValidation.validatePromotionCondition(request.getConditions(), request.getProductId(), shopId);
-
+        PromotionConditionValidator.validatePromotionCondition(request.getConditions(), request.getProductId(), shopId);
         Promotion map = promotionCreateAndUpdateMapper.map(request);
 
         switch (request.getType()) {
@@ -34,6 +38,7 @@ public class PromotionServiceImpl implements PromotionService {
             case PRODUCT_LEVEL -> map.setProductPromotionTarget(
                     ProductPromotionTarget.builder()
                             .productId(request.getProductId())
+                            .shopId(shopId)
                             .build()
             );
 
@@ -43,7 +48,6 @@ public class PromotionServiceImpl implements PromotionService {
                             .build()
             );
 
-
         }
 
         Promotion save = promotionRepository.save(map);
@@ -52,6 +56,7 @@ public class PromotionServiceImpl implements PromotionService {
     }
 
     @Override
+    @Transactional
     public void cancelDiscount(Long discountId, Integer shopId) throws ShopDoesNotOwnDiscount {
 
         Promotion promotion = promotionRepository.findById(discountId).orElseThrow();
