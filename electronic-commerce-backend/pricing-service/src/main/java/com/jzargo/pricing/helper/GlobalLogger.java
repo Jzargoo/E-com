@@ -13,4 +13,8 @@ public class GlobalLogger {
         log.info("Created base price for product id {}", productId);
     }
 
+    public static void logUnknownMessage(){
+        log.debug("Caught an unknown message");
+    }
+
 }
