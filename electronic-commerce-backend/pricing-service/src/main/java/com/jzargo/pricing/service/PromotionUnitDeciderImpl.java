@@ -1,10 +1,7 @@
 package com.jzargo.pricing.service;
 
 import com.jzargo.pricing.dto.PromotionContext;
-import com.jzargo.pricing.entity.BasePriceHistory;
-import com.jzargo.pricing.entity.Campaign;
-import com.jzargo.pricing.entity.CampaignEnrollment;
-import com.jzargo.pricing.entity.Status;
+import com.jzargo.pricing.entity.*;
 import com.jzargo.pricing.entity.promotion.ProductPromotionTarget;
 import com.jzargo.pricing.entity.promotion.Promotion;
 import com.jzargo.pricing.entity.promotion.ShopPromotionTarget;
@@ -24,6 +21,7 @@ public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
     private final BasePriceHistoryRepository basePriceHistoryRepository;
     private final ShopPromotionTargetRepository shopPromotionTargetRepository;
     private final CampaignEnrollmentRepository campaignEnrollmentRepository;
+    private final ProductInfoRepository productInfoRepository;
 
     @Override
     public Promotion findTheMostBenefitableByProductId(PromotionContext promotionContext, Long productId) {
@@ -48,8 +46,11 @@ public class PromotionUnitDeciderImpl implements PromotionUnitDecider {
 
     @Override
     public BigDecimal findProductBasePrice(Long productId) {
-        return basePriceHistoryRepository.findAllByProductId(productId)
+        return productInfoRepository.findByProductId(productId)
                 .stream()
+                .flatMap(
+                       info -> info.getBasePriceHistory().stream()
+                )
                 .max(
                         (first, second) -> {
 

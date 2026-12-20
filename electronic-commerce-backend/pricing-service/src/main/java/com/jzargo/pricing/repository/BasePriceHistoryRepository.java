@@ -9,6 +9,4 @@ import java.util.Optional;
 
 @Repository
 public interface BasePriceHistoryRepository extends JpaRepository<BasePriceHistory, Long> {
-
-    List<BasePriceHistory> findAllByProductId(Long productId);
 }

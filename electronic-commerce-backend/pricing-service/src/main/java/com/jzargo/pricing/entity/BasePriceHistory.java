@@ -19,13 +19,12 @@ public class BasePriceHistory {
     private Long id;
 
     @Column(nullable = false)
-    private Long productId;
-
-    private Integer shopId;
-
-    @Column(nullable = false)
     private BigDecimal price;
     @Column(nullable = false)
     @Builder.Default
     private Instant createdAt = Instant.now();
+
+    @ManyToOne
+    @JoinColumn(nullable = false, referencedColumnName = "product_info_id")
+    private ProductInfo  productInfo;
 }

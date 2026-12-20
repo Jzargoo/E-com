@@ -2,6 +2,7 @@ package com.jzargo.pricing.unitTest;
 
 import com.jzargo.pricing.dto.PromotionContext;
 import com.jzargo.pricing.entity.BasePriceHistory;
+import com.jzargo.pricing.entity.ProductInfo;
 import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.ProductPromotionTarget;
 import com.jzargo.pricing.entity.promotion.Promotion;
@@ -10,6 +11,7 @@ import com.jzargo.pricing.entity.promotion.action.FixedPromotionAction;
 import com.jzargo.pricing.entity.promotion.action.PercentagePromotionAction;
 import com.jzargo.pricing.entity.promotion.conditions.FalsePromotionCondition;
 import com.jzargo.pricing.repository.BasePriceHistoryRepository;
+import com.jzargo.pricing.repository.ProductInfoRepository;
 import com.jzargo.pricing.repository.ProductPromotionTargetRepository;
 import com.jzargo.pricing.service.PromotionUnitDeciderImpl;
 import org.junit.jupiter.api.Assertions;
@@ -18,12 +20,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -33,7 +35,7 @@ public class PromotionUnitDeciderUnitTest {
     @Mock
     private ProductPromotionTargetRepository productPromotionTargetRepository;
     @Mock
-    private BasePriceHistoryRepository basePriceHistoryRepository;
+    private ProductInfoRepository repository;
 
     @InjectMocks
     private PromotionUnitDeciderImpl promotionUnitDecider;
@@ -124,17 +126,26 @@ public class PromotionUnitDeciderUnitTest {
                 )
         );
 
-        when(
-                basePriceHistoryRepository.findAllByProductId(any())
-        ).thenReturn(
-                List.of(
-                        new BasePriceHistory(
-                                1L, 100L,1, new BigDecimal(5000),
-                                Instant.now().minus(100, ChronoUnit.SECONDS))
-                )
+        ProductInfo info = ProductInfo.builder()
+                .productId(10L)
+                .shopId(1)
+                .build();
+
+        info.addBasePrice(
+                BasePriceHistory.builder()
+                        .price(new BigDecimal(5000))
+                        .createdAt(Instant.now().minus(100, ChronoUnit.SECONDS))
+                        .build()
         );
 
-        Promotion theMostBenefitableByProductId = promotionUnitDecider.findTheMostBenefitableByProductId(new PromotionContext(), 10L);
+        when(
+                repository.findByProductId(any())
+        ).thenReturn(
+                Optional.of(info)
+        );
+
+        Promotion theMostBenefitableByProductId =
+                promotionUnitDecider.findTheMostBenefitableByProductId(new PromotionContext(), 10L);
 
         Assertions.assertNotNull(theMostBenefitableByProductId);
 
@@ -148,13 +159,24 @@ public class PromotionUnitDeciderUnitTest {
                 productPromotionTargetRepository.findAllByProductId(any())
         ).thenReturn(List.of());
 
+        ProductInfo info = ProductInfo.builder()
+                .productId(10L)
+                .shopId(1)
+                .build();
+
+        info.addBasePrice(
+                BasePriceHistory.builder()
+                        .price(new BigDecimal(5000))
+                        .createdAt(Instant.now().minus(100, ChronoUnit.SECONDS))
+                        .build()
+        );
+
+
         when(
-                basePriceHistoryRepository.findAllByProductId(any())
-        ).thenReturn(List.of(
-                new BasePriceHistory(
-                        1L, 10L, 1, BigDecimal.ONE,
-                        Instant.now().plus(19, ChronoUnit.SECONDS))
-        ));
+                repository.findByProductId(any())
+        ).thenReturn(
+                Optional.of(info)
+        );
 
         Promotion theMostBenefitableByProductId = promotionUnitDecider.findTheMostBenefitableByProductId(
                         new PromotionContext(), 10L
@@ -167,42 +189,42 @@ public class PromotionUnitDeciderUnitTest {
     public void test_findProductBasePrice_multiple(){
 
         BasePriceHistory bph1 = BasePriceHistory.builder()
-                .productId(10L)
                 .price(BigDecimal.TEN)
                 .createdAt(
                         Instant.now().minus(100, ChronoUnit.SECONDS)
                 )
-                .shopId(1)
                 .id(1L)
                 .build();
 
         BasePriceHistory bph2 = BasePriceHistory.builder()
-                .productId(10L)
                 .price(new BigDecimal(18))
                 .createdAt(
                         Instant.now().plus(19, ChronoUnit.SECONDS)
                 )
-                .shopId(1)
-                .id(1L)
+                .id(2L)
                 .build();
 
         BasePriceHistory bph3 = BasePriceHistory.builder()
-                .productId(10L)
                 .price(new BigDecimal(15))
                 .createdAt(
                         Instant.now().plus(200, ChronoUnit.SECONDS)
                 )
-                .shopId(1)
-                .id(1L)
+                .id(3L)
                 .build();
 
+        ProductInfo info = ProductInfo.builder()
+                .productId(10L)
+                .shopId(1)
+                .build();
+
+        info.addBasePrice(bph1);
+        info.addBasePrice(bph2);
+        info.addBasePrice(bph3);
 
         when(
-                basePriceHistoryRepository.findAllByProductId(any())
+                repository.findByProductId(any())
         ).thenReturn(
-                List.of(
-                        bph1, bph2, bph3
-                )
+                Optional.of(info)
         );
 
         BigDecimal productBasePrice = promotionUnitDecider.findProductBasePrice(10L);

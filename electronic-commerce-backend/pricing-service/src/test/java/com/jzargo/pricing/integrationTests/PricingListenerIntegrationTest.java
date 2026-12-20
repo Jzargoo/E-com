@@ -3,8 +3,10 @@ package com.jzargo.pricing.integrationTests;
 import com.jzargo.core.KafkaCustomHeaders;
 import com.jzargo.core.command.createProductSaga.PricingCommand;
 import com.jzargo.pricing.entity.BasePriceHistory;
+import com.jzargo.pricing.entity.ProductInfo;
 import com.jzargo.pricing.repository.BasePriceHistoryRepository;
 import com.jzargo.pricing.repository.MessageRepository;
+import com.jzargo.pricing.repository.ProductInfoRepository;
 import org.awaitility.Awaitility;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
@@ -45,7 +47,7 @@ public class PricingListenerIntegrationTest {
 	static PostgreSQLContainer container = new PostgreSQLContainer("postgres:16");
 
 	@Autowired
-	BasePriceHistoryRepository  basePriceHistoryRepository;
+	ProductInfoRepository productInfoRepository;
 	@MockitoSpyBean
 	MessageRepository messageRepository;
 
@@ -86,7 +88,11 @@ public class PricingListenerIntegrationTest {
 				messageRepository.existsByMessageId(messageId)
 		);
 
-		List<BasePriceHistory> allByProductId = basePriceHistoryRepository.findAllByProductId(message.getPayload().getProductId());
+		List<BasePriceHistory> allByProductId = productInfoRepository
+				.findByProductId(message.getPayload().getProductId())
+				.stream()
+				.flatMap(info -> info.getBasePriceHistory().stream())
+				.toList();
 
 		Assertions.assertEquals(
 				1, allByProductId.size()
