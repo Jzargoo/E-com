@@ -10,8 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
-import org.springframework.transaction.annotation.Transactional;
-import java.time.Instant;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
@@ -23,7 +21,6 @@ public class PricingListener {
     private final MessageRepository messageRepository;
 
     @Bean
-    @Transactional
     Consumer<Message<PricingCommand>> processPricingCommand() {
         return pricingCommand -> {
 
@@ -31,31 +28,13 @@ public class PricingListener {
                     (byte[]) pricingCommand.getHeaders().get(KafkaCustomHeaders.IDEMPOTENCY_KEY)
             ));
 
-            if (messageRepository.existsByMessageId(ik)) {
-                GlobalLogger.logRepeatedMessage(ik);
-                return;
-            }
-
             PricingCommand payload = pricingCommand.getPayload();
 
-            basePriceService.publishBasePrice(payload);
-
-            messageRepository.save(
-                    com.jzargo.pricing.entity.Message.builder()
-                            .messageId(ik)
-                            .createdAt(Instant.now())
-                            .build()
-            );
-
-            GlobalLogger.logCreatedCommand(
-                    payload.getProductId()
-            );
-
+            basePriceService.publishBasePrice(payload, ik);
         };
     }
 
     @Bean
-    @Transactional
     Consumer<Message<PricingCompensationCommand>> processPricingCompensationCommand() {
         return pricingCompensationCommand -> {
 
@@ -63,26 +42,9 @@ public class PricingListener {
                     (byte[]) pricingCompensationCommand.getHeaders().get(KafkaCustomHeaders.IDEMPOTENCY_KEY)
             ));
 
-            if (messageRepository.existsByMessageId(ik)) {
-                GlobalLogger.logRepeatedMessage(ik);
-                return;
-            }
-
             PricingCompensationCommand payload = pricingCompensationCommand.getPayload();
 
-            basePriceService.compensateBasePrice(payload);
-
-            messageRepository.save(
-                    com.jzargo.pricing.entity.Message.builder()
-                            .messageId(ik)
-                            .createdAt(Instant.now())
-                            .build()
-            );
-
-            GlobalLogger.logCreatedCommand(
-                    payload.getProductId()
-            );
-
+            basePriceService.compensateBasePrice(payload, ik);
         };
     }
 
