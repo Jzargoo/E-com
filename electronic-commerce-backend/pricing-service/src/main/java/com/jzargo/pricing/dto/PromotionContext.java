@@ -16,7 +16,7 @@ public class PromotionContext {
     private List<PricingItem> items;
     private UserContext user;
     private LocalTime time;
-    private String promoCode;
+    private Long activePromoCodeId;
     private BigDecimal actualPrice;
 
     public Integer getAllItemsQuantity() {
@@ -56,6 +56,7 @@ public class PromotionContext {
     @NoArgsConstructor
     public static class UserContext {
         private boolean isVIP;
+        private String id;
     }
 
 }

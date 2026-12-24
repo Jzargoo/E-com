@@ -2,19 +2,27 @@ package com.jzargo.pricing.service;
 
 
 import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.entity.promotion.promoCode.ActivePromoCode;
 import com.jzargo.pricing.entity.promotion.Promotion;
+import com.jzargo.pricing.repository.ActivePromoCodeRepository;
+import com.jzargo.pricing.repository.PromoCodeRepository;
+import com.jzargo.pricing.repository.RedemptionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class PriceServiceImpl implements PriceService {
 
     private final PromotionUnitDecider decider;
+    private final ActivePromoCodeRepository activePromoCodeRepository;
 
     public record PricedItem(
             Long skuId,
@@ -33,9 +41,41 @@ public class PriceServiceImpl implements PriceService {
 
     @Override
     public BigDecimal calculatePrice(PromotionContext context) {
-        Layer1Result result = calculateLayer1(context);
 
-        return  result.subtotalAfterLayer1();
+        Layer1Result result = calculateLayer1(context); // shop-level/product-level/campaigns
+
+        return calculateLayer2(context, result);
+    }
+
+    private BigDecimal calculateLayer2(PromotionContext context, Layer1Result result) {
+
+        Optional<ActivePromoCode> activePromoCode = activePromoCodeRepository.findByIdAndUserId(
+                    context.getActivePromoCodeId(),
+                    context.getUser().getId()
+                );
+
+        if (activePromoCode.isEmpty()) {
+
+            return result.subtotalAfterLayer1();
+
+        } else {
+
+            var active = activePromoCode.get();
+
+            Promotion promotion = active.getPromoCode().getPromotion();
+
+            context.setActualPrice(result.subtotalAfterLayer1());
+
+            if (promotion.getConditions().checkCondition(context)) {
+
+                return promotion.getActions().calculatePromotionPrice(result.subtotalAfterLayer1(), context);
+
+            } else {
+                return  result.subtotalAfterLayer1();
+            }
+
+        }
+
     }
 
     private Layer1Result calculateLayer1(PromotionContext context) {
@@ -70,6 +110,7 @@ public class PriceServiceImpl implements PriceService {
         }
 
         BigDecimal totalPrice = BigDecimal.ZERO;
+
         for (PricedItem pricedItem : pricedItems) {
             totalPrice = totalPrice.add(pricedItem.lineAmountAfterLayer1());
         }

@@ -1,6 +1,6 @@
-package com.jzargo.pricing.entity;
+package com.jzargo.pricing.entity.promotion.promoCode;
 
-import com.jzargo.pricing.entity.promotion.PromoCode;
+import com.jzargo.pricing.entity.RedemptionStatus;
 import com.jzargo.pricing.entity.promotion.Promotion;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

@@ -1,7 +1,11 @@
-package com.jzargo.pricing.entity.promotion;
+package com.jzargo.pricing.entity.promotion.promoCode;
 
+import com.jzargo.pricing.entity.promotion.Promotion;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table
@@ -22,4 +26,8 @@ public class PromoCode {
     private Long usageLimit;
     @Builder.Default
     private Long usedCount = 0L;
+
+    @OneToMany(mappedBy = "promoCode")
+    @Builder.Default
+    private List<ActivePromoCode> activePromoCodeList = new ArrayList<>();
 }

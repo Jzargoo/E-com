@@ -5,6 +5,8 @@ databaseChangeLog:
       comment: "Initial creation of the main tables"
       changes:
         - sqlFile:
+            path: db/changelog/sqls/product_info.sql
+        - sqlFile:
             path: db/changelog/sqls/create_base_history_table.sql
         - sqlFile:
             path: db/changelog/sqls/create_promotion_table.sql
@@ -21,5 +23,10 @@ databaseChangeLog:
       changes:
         - sqlFile:
             path: db/changelog/sqls/create_message_table.sql
+  - changeSet:
+      id: 2
+      author: jzargo
+      comment: "Added active promos table"
+      changes:
         - sqlFile:
-            path: db/changelog/sqls/product_info.sql
+            path: db/changelog/sqls/create_active_promos.sql

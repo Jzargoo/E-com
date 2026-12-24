@@ -131,11 +131,6 @@ public class Promotion {
 
 // layer 2:
 
-// 1. Order-level promotion
-// 2. Cart-level promotion
-
-// layer 3:
-
 // 1. Promo code
 // 2. Voucher
 
