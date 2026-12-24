@@ -19,11 +19,12 @@ public class ProductInfo {
 
     private Long productId;
 
+    @Column(name = "shop_id")
     private Integer shopId;
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    private PriceStatus priceStatus = PriceStatus.PENDING;
+    private PriceStatus status = PriceStatus.PENDING;
 
     @OneToMany(cascade = {CascadeType.ALL}, fetch = FetchType.LAZY, mappedBy = "productInfo")
     @Builder.Default

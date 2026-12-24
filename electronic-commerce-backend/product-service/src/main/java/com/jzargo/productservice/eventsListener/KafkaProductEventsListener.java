@@ -1,6 +1,6 @@
 package com.jzargo.productservice.eventsListener;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.events.DepopulatedInventoryEvent;
 import com.jzargo.core.events.PopulatedInventoryEvent;
 import com.jzargo.productservice.entity.Message;
@@ -39,7 +39,7 @@ public class KafkaProductEventsListener {
     @KafkaHandler
     public void handleDepopulatedEvents(
             @Payload DepopulatedInventoryEvent depopulatedInventoryEvent,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
 
         if (messageRepository.existsById(messageId)) {
@@ -66,7 +66,7 @@ public class KafkaProductEventsListener {
     @KafkaHandler
     public void handlePopulatedEvents(
             @Payload PopulatedInventoryEvent populatedInventoryEvent,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
 
         if (messageRepository.existsById(messageId)) {

@@ -14,3 +14,6 @@ spring:
 
 security:
   enabled: false
+logging:
+  level:
+    com.jzargo.pricing: TRACE

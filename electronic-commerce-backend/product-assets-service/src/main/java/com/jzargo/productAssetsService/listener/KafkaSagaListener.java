@@ -1,6 +1,6 @@
 package com.jzargo.productAssetsService.listener;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.AssetsCompensationCommand;
 import com.jzargo.core.command.createProductSaga.AssetsInitializationCommand;
 import com.jzargo.productAssetsService.entity.Message;
@@ -43,7 +43,7 @@ public class KafkaSagaListener {
     @KafkaHandler
     public void handleSagaProductAssets(
             @Payload AssetsInitializationCommand command,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId,
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId,
             Acknowledgment acknowledgment) {
 
         GlobalLogger.logHandlingMessage(messageId);
@@ -90,7 +90,7 @@ public class KafkaSagaListener {
     @Transactional
     public void handleCompensationSagaProductAssets(
             @Payload AssetsCompensationCommand command,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId,
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId,
             Acknowledgment acknowledgment) {
 
         messageRepository.findById(messageId)

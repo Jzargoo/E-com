@@ -8,7 +8,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 
-import static org.springframework.kafka.support.mapping.DefaultJacksonJavaTypeMapper.DEFAULT_CLASSID_FIELD_NAME;
+import java.nio.charset.StandardCharsets;
+
+import static com.jzargo.core.StreamCustomHeaders.CLASSID_KEY;
 
 @Configuration
 @ConditionalOnBooleanProperty("spring.cloud.stream.enabled")
@@ -19,14 +21,18 @@ public class MessageRoutingCallbackConfiguration {
         return new MessageRoutingCallback() {
             @Override
             public String routingResult(Message<?> message) {
-                String typeId = (String) message.getHeaders().get(DEFAULT_CLASSID_FIELD_NAME);
+                Object typeId = message.getHeaders().get(CLASSID_KEY);
+
+                String stringedTypeId = typeId instanceof byte[] raw
+                        ? new String(raw, StandardCharsets.UTF_8)
+                        : (String) typeId;
 
                 String name = PricingCommand.class.getName();
                 String compensationName = PricingCompensationCommand.class.getName();
 
-                if (name.equals(typeId)) {
+                if (name.equals(stringedTypeId)) {
                     return "processPricingCommand";
-                } else if (compensationName.equals(typeId)) {
+                } else if (compensationName.equals(stringedTypeId)) {
                     return "processPricingCompensationCommand";
                 } else {
                     return "processUnknownObject";

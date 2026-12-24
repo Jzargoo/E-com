@@ -68,7 +68,7 @@ public class BasePriceServiceImpl implements BasePriceService {
 
         if (messageRepository.existsByMessageId(ik)) {
             GlobalLogger.logRepeatedMessage(ik);
-            return ;
+            return;
         }
 
         productInfoRepository.deleteAllByProductId(command.getProductId());

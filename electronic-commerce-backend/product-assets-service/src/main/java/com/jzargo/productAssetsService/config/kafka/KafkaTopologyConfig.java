@@ -2,7 +2,7 @@ package com.jzargo.productAssetsService.config.kafka;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.AssetsCompensationResponse;
 import com.jzargo.core.command.createProductSaga.AssetsInitializationCommandResponse;
 import com.jzargo.core.command.createProductSaga.SagaProductCreationCommand;
@@ -144,11 +144,15 @@ public class KafkaTopologyConfig {
 
                                 record.headers()
                                         .add(
-                                                KafkaCustomHeaders.IDEMPOTENCY_KEY,
+                                                StreamCustomHeaders.IDEMPOTENCY_KEY,
                                                 UUID.randomUUID().toString().getBytes()
                                         )
                                         .add(
-                                                KafkaCustomHeaders.SAGA_ID_KEY,
+                                                StreamCustomHeaders.CLASSID_KEY,
+                                                record.getClass().getName().getBytes()
+                                        )
+                                        .add(
+                                                StreamCustomHeaders.SAGA_ID_KEY,
                                                 String.valueOf(productId).getBytes()
                                         );
 

@@ -1,6 +1,6 @@
 package com.jzargo.productservice.saga;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.*;
 import com.jzargo.productservice.entity.Message;
 import com.jzargo.productservice.entity.MessageType;
@@ -40,7 +40,7 @@ public class SagaProductCreationListener {
         @Transactional
         public void handleInventoryCommand(
                 @Payload InventoryCommandResponse command,
-                @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+                @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
         ){
             log.trace("Received inventory command message from kafka");
 
@@ -68,7 +68,7 @@ public class SagaProductCreationListener {
         @Transactional
         public void handlePriceCommand(
                 @Payload PricingCommandResponse command,
-                @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+                @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
         ){
             log.trace("Received price command message from kafka");
 
@@ -96,7 +96,7 @@ public class SagaProductCreationListener {
     @Transactional
     public void handleAssetsCommandResponse(
             @Payload AssetsInitializationCommandResponse assetsInitializationCommandResponse,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
         log.trace("Received assets command message from kafka");
 
@@ -132,7 +132,7 @@ public class SagaProductCreationListener {
     @Transactional
     public void handleCompensationInventoryCommand(
             @Payload InventoryCompensationCommandResponse command,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
         log.trace("Received compensation inventory command message from kafka");
 
@@ -161,7 +161,7 @@ public class SagaProductCreationListener {
     @Transactional
     public void handleCompensationPriceCommand(
             @Payload PricingCompensationCommandResponse command,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
         log.trace("Received compensation price command message from kafka");
 
@@ -195,7 +195,7 @@ public class SagaProductCreationListener {
     @Transactional
     public void handleCompensationAssetsCommand(
             @Payload AssetsCompensationResponse assetsCompensationResponse,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
 
         log.trace("Received compensation assets command message from kafka");
@@ -223,7 +223,7 @@ public class SagaProductCreationListener {
     @Transactional
     public void handleCompensatedProductCommand(
             @Payload MediaCompensationCommandResponse command,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId
     ) {
         log.trace("Received media compensation command message from kafka");
 

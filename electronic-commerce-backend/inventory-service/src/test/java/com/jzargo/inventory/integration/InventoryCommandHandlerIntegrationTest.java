@@ -1,6 +1,6 @@
 package com.jzargo.inventory.integration;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.InventoryCommand;
 import com.jzargo.inventory.config.kafka.KafkaPropertyStorage;
 import com.jzargo.inventory.exception.InventoryAlreadyExistException;
@@ -103,9 +103,9 @@ public class InventoryCommandHandlerIntegrationTest {
         String messageId = UUID.randomUUID().toString();
 
         inventoryRecord.headers().add(
-                KafkaCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes()
+                StreamCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes()
         ).add(
-                KafkaCustomHeaders.SAGA_ID_KEY, id.toString().getBytes()
+                StreamCustomHeaders.SAGA_ID_KEY, id.toString().getBytes()
         );
 
         kafkaTemplate.send(inventoryRecord);
@@ -158,9 +158,9 @@ public class InventoryCommandHandlerIntegrationTest {
         String messageId = UUID.randomUUID().toString();
 
         inventoryRecord.headers().add(
-                KafkaCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes()
+                StreamCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes()
         ).add(
-                KafkaCustomHeaders.SAGA_ID_KEY, id.toString().getBytes()
+                StreamCustomHeaders.SAGA_ID_KEY, id.toString().getBytes()
         );
 
         kafkaTemplate.send(inventoryRecord);

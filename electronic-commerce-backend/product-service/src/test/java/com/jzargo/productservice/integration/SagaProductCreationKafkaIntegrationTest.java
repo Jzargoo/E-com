@@ -1,6 +1,6 @@
 package com.jzargo.productservice.integration;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.InventoryCommandResponse;
 import com.jzargo.productservice.config.kafka.KafkaPropertyStorage;
 import com.jzargo.productservice.exception.SagaEntityNotFoundException;
@@ -17,7 +17,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
@@ -104,7 +103,7 @@ public class SagaProductCreationKafkaIntegrationTest {
 
         record.headers()
                 .add(
-                        KafkaCustomHeaders.IDEMPOTENCY_KEY, uuid.getBytes()
+                        StreamCustomHeaders.IDEMPOTENCY_KEY, uuid.getBytes()
                 );
 
         kafkaTemplate.send(record);

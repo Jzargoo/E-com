@@ -1,7 +1,8 @@
 package com.jzargo.pricing.integrationTests;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.PricingCommand;
+import com.jzargo.core.command.createProductSaga.PricingCompensationCommand;
 import com.jzargo.pricing.entity.BasePriceHistory;
 import com.jzargo.pricing.entity.ProductInfo;
 import com.jzargo.pricing.repository.BasePriceHistoryRepository;
@@ -22,12 +23,14 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 
@@ -50,6 +53,8 @@ public class PricingListenerIntegrationTest {
 	ProductInfoRepository productInfoRepository;
 	@MockitoSpyBean
 	MessageRepository messageRepository;
+    @Autowired
+    private BasePriceHistoryRepository basePriceHistoryRepository;
 
 	@DynamicPropertySource
 	static void dynamicProperties(DynamicPropertyRegistry registry) {
@@ -69,13 +74,17 @@ public class PricingListenerIntegrationTest {
 	}
 
 	@Test
-	void test_pricing() {
+	@Transactional
+	void test_processPricingCommand_success() {
+
 		String messageId = UUID.randomUUID().toString();
 
 		Message<PricingCommand> message = MessageBuilder.withPayload(
 						new PricingCommand(1L, BigDecimal.TEN, 1)
 				)
-				.setHeader(KafkaCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes())
+				.setHeader(StreamCustomHeaders.CLASSID_KEY, PricingCommand.class.getName())
+				.setHeader(StreamCustomHeaders.SAGA_ID_KEY, 1L)
+				.setHeader(StreamCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes())
 				.build();
 
 		input.send(message);
@@ -98,9 +107,66 @@ public class PricingListenerIntegrationTest {
 				1, allByProductId.size()
 		);
 
-		Assertions.assertEquals(
-				BigDecimal.TEN.setScale(2, RoundingMode.UP), allByProductId.getFirst().getPrice()
+		Assertions.assertTrue(
+				allByProductId.getFirst().getPrice()
+						.equals(
+								BigDecimal.TEN
+						)
 		);
+	}
+
+	@Test
+	@Transactional
+	void test_processPricingCompensationCommand_success(){
+
+		ProductInfo save = initProductInfo(1L, 2, BigDecimal.TEN, BigDecimal.ONE, BigDecimal.TWO);
+
+		String messageId = UUID.randomUUID().toString();
+
+		Message<PricingCompensationCommand> message = MessageBuilder.withPayload(
+						new PricingCompensationCommand(1L)
+				)
+				.setHeader(StreamCustomHeaders.CLASSID_KEY, PricingCompensationCommand.class.getName())
+				.setHeader(StreamCustomHeaders.SAGA_ID_KEY, 1L)
+				.setHeader(StreamCustomHeaders.IDEMPOTENCY_KEY, messageId.getBytes())
+				.build();
+
+		input.send(message);
+
+		Awaitility.await().untilAsserted(
+				() -> verify(messageRepository).save(any())
+		);
+
+		Assertions.assertTrue(
+				messageRepository.existsByMessageId(messageId)
+		);
+
+		Assertions.assertFalse(
+				productInfoRepository.existsByProductId(save.getProductId())
+		);
+
+		Assertions.assertFalse(
+				basePriceHistoryRepository.existsByProductInfo_Id(save.getId())
+		);
+	}
+
+	@Transactional
+    public ProductInfo initProductInfo(Long productId, Integer shopId, BigDecimal... basePrice) {
+		ProductInfo info = ProductInfo.builder()
+				.productId(productId)
+				.shopId(shopId)
+				.build();
+
+		for (int i = 0; i < basePrice.length; i++) {
+			info.addBasePrice(
+					BasePriceHistory.builder()
+							.price(basePrice[i])
+							.createdAt(Instant.now().minus(i, ChronoUnit.HOURS))
+							.build()
+			);
+		}
+
+		return productInfoRepository.save(info);
 	}
 
 }

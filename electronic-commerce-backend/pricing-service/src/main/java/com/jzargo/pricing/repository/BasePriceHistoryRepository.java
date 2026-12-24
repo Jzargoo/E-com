@@ -9,4 +9,5 @@ import java.util.Optional;
 
 @Repository
 public interface BasePriceHistoryRepository extends JpaRepository<BasePriceHistory, Long> {
+    boolean existsByProductInfo_Id(Long productInfoId);
 }

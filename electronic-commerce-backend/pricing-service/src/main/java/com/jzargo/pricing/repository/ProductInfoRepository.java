@@ -12,4 +12,6 @@ public interface ProductInfoRepository extends JpaRepository<ProductInfo, Long> 
     void deleteAllByProductId(Long productId);
 
     Optional<ProductInfo> findByProductId(Long productId);
+
+    boolean existsByProductId(Long productId);
 }

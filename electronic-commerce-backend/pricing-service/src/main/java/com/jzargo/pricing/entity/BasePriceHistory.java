@@ -25,6 +25,6 @@ public class BasePriceHistory {
     private Instant createdAt = Instant.now();
 
     @ManyToOne
-    @JoinColumn(nullable = false, referencedColumnName = "product_info_id")
+    @JoinColumn(nullable = false)
     private ProductInfo  productInfo;
 }

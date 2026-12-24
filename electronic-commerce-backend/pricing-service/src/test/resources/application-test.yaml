@@ -1,7 +1,9 @@
 spring:
   cloud:
+    stream:
+      enabled: true
     function:
-      definition: processPricingCommand
+      definition: functionRouter
     discovery:
       enabled: false
     config:

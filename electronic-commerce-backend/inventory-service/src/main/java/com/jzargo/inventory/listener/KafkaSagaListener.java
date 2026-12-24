@@ -1,6 +1,6 @@
 package com.jzargo.inventory.listener;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.CompensateInventoryCommand;
 import com.jzargo.core.command.createProductSaga.InventoryCommand;
 import com.jzargo.inventory.GlobalLogger;
@@ -42,7 +42,7 @@ public class KafkaSagaListener {
     @Transactional
     public void handleInventoryCommand(
             @Payload InventoryCommand inventoryCommand,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId,
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId,
             Acknowledgment acknowledgment
     ) {
 
@@ -86,7 +86,7 @@ public class KafkaSagaListener {
     @Transactional
     public void handleCompensationInventoryCommand(
             @Payload CompensateInventoryCommand command,
-            @Header(KafkaCustomHeaders.IDEMPOTENCY_KEY) String messageId,
+            @Header(StreamCustomHeaders.IDEMPOTENCY_KEY) String messageId,
             Acknowledgment acknowledgment
 
     ) throws InventoryHasReservationException {

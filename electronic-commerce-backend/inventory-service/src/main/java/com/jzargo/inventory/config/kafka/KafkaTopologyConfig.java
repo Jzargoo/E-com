@@ -1,6 +1,6 @@
 package com.jzargo.inventory.config.kafka;
 
-import com.jzargo.core.KafkaCustomHeaders;
+import com.jzargo.core.StreamCustomHeaders;
 import com.jzargo.core.command.createProductSaga.InventoryCommandResponse;
 import com.jzargo.core.command.createProductSaga.InventoryCompensationCommandResponse;
 import com.jzargo.core.command.createProductSaga.SagaProductCreationCommand;
@@ -103,11 +103,15 @@ public class KafkaTopologyConfig {
 
                                 record.headers()
                                         .add(
-                                                KafkaCustomHeaders.IDEMPOTENCY_KEY,
+                                                StreamCustomHeaders.IDEMPOTENCY_KEY,
                                                 UUID.randomUUID().toString().getBytes()
                                         )
                                         .add(
-                                                KafkaCustomHeaders.SAGA_ID_KEY,
+                                                StreamCustomHeaders.CLASSID_KEY,
+                                                record.getClass().getName().getBytes()
+                                        )
+                                        .add(
+                                                StreamCustomHeaders.SAGA_ID_KEY,
                                                 String.valueOf(productId).getBytes()
                                         );
 
@@ -184,7 +188,11 @@ public class KafkaTopologyConfig {
 
                                 record.headers()
                                         .add(
-                                                KafkaCustomHeaders.IDEMPOTENCY_KEY,
+                                                StreamCustomHeaders.CLASSID_KEY,
+                                                record.getClass().getName().getBytes()
+                                        )
+                                        .add(
+                                                StreamCustomHeaders.IDEMPOTENCY_KEY,
                                                 UUID.randomUUID().toString().getBytes()
                                         );
 
