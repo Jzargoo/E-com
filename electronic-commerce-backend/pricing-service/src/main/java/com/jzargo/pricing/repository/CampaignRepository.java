@@ -1,6 +1,6 @@
 package com.jzargo.pricing.repository;
 
-import com.jzargo.pricing.entity.Campaign;
+import com.jzargo.pricing.entity.campaign.Campaign;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
