@@ -1,0 +1,21 @@
+{
+  "name": "pricing-service-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "jzargo",
+    "database.password": "jzargo123",
+    "database.dbname": "pricingdb",
+    "table.include.list": "public.product_info",
+    "plugin.name": "pgoutput",
+    "slot.name": "pricing_service_slot",
+    "publication.name": "pricing_service_publication",
+    "topic.prefix": "pricingdbserver1",
+    "topic.creation.enable": "true",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka1:9092",
+    "schema.history.internal.kafka.topic": "schema-changes.pricing-service",
+    "decimal.handling.mode": "double"
+  }
+}

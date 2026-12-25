@@ -2,6 +2,7 @@ package com.jzargo.inventory.integration;
 
 import com.jzargo.inventory.dto.ChangeStockDto;
 import com.jzargo.inventory.entity.Inventory;
+import com.jzargo.inventory.entity.InventoryStatus;
 import com.jzargo.inventory.entity.Status;
 import com.jzargo.inventory.exception.InventoryAlreadyExistException;
 import com.jzargo.inventory.exception.InventoryNotFoundException;
@@ -11,17 +12,20 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.cloud.stream.binder.test.EnableTestBinder;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest(properties = {"kafka.enabled=false", "kafka.streams.enabled=false"})
+@SpringBootTest
 @ActiveProfiles("test")
+@EnableTestBinder
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 public class InventoryServiceIntegrationTest {
@@ -38,7 +42,7 @@ public class InventoryServiceIntegrationTest {
     public void test_createInventory_successful() throws InventoryAlreadyExistException {
 
         // ACT
-        inventoryService.createInventory(productId, shopId);
+        inventoryService.createInventory(productId, shopId, UUID.randomUUID().toString());
 
         // ASSERT
         Optional<Inventory> inventory = inventoryRepository.findByProductIdAndShopId(productId, shopId);
@@ -61,8 +65,9 @@ public class InventoryServiceIntegrationTest {
 
        assertThrows(
                InventoryAlreadyExistException.class,
-               () -> inventoryService.createInventory(productId, shopId)
+               () -> inventoryService.createInventory(productId, shopId, "")
        );
+
     }
 
     @Test
@@ -91,7 +96,7 @@ public class InventoryServiceIntegrationTest {
 
         assertEquals(count, inventory.get().getQuantity());
 
-        assertEquals(Status.POPULATED, inventory.get().getStatus());
+        assertEquals(InventoryStatus.POPULATED, inventory.get().getInventoryStatus());
     }
 
     @Test
@@ -105,7 +110,7 @@ public class InventoryServiceIntegrationTest {
                 Inventory.builder()
                         .shopId(shopId)
                         .quantity(quantity)
-                        .status(Status.POPULATED)
+                        .inventoryStatus(InventoryStatus.POPULATED)
                         .productId(productId)
                         .build()
         );
@@ -124,7 +129,7 @@ public class InventoryServiceIntegrationTest {
 
         assertEquals(0, inventory.get().getQuantity());
 
-        assertEquals(Status.DEPLETED, inventory.get().getStatus());
+        assertEquals(InventoryStatus.DEPLETED, inventory.get().getInventoryStatus());
     }
 
 }

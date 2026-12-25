@@ -17,6 +17,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -48,7 +49,7 @@ public class InventoryServiceUnitTest {
                 inventoryRepository.save(any(Inventory.class))
         ).thenReturn(inventorySaved);
 
-        inventoryService.createInventory(productId, shopId);
+        inventoryService.createInventory(productId, shopId, UUID.randomUUID().toString());
 
         verify(
                 inventoryRepository,
@@ -69,7 +70,7 @@ public class InventoryServiceUnitTest {
         // ACT & ASSERT
         Assertions.assertThrows(
                 InventoryAlreadyExistException.class,
-                () -> inventoryService.createInventory(any(), any())
+                () -> inventoryService.createInventory(any(), any(), any())
         );
     }
 
@@ -189,7 +190,7 @@ public class InventoryServiceUnitTest {
                 inventoryRepository
         ).deleteById(productId);
 
-        inventoryService.deleteInventory(productId, shopId);
+        inventoryService.deleteInventory(productId, shopId, UUID.randomUUID().toString());
     }
 
 }
