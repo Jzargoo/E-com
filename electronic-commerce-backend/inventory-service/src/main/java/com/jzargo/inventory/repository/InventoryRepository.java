@@ -1,6 +1,7 @@
 package com.jzargo.inventory.repository;
 
 import com.jzargo.inventory.entity.Inventory;
+import com.jzargo.inventory.entity.Status;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -14,4 +15,6 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     boolean existsByProductIdAndShopId(Long productId, Integer shopId);
 
     Optional<Inventory> findByProductId(Long productId);
+
+    Optional<Inventory> findByProductIdAndShopIdAndStatus(Long productId, Integer shopId, Status status);
 }

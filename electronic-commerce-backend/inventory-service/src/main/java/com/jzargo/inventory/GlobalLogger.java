@@ -24,4 +24,8 @@ public class GlobalLogger {
     public static void logUnknownMessage(String messageId) {
         log.trace("Unknown message with message id {}", messageId);
     }
+
+    public static void logInventoryDuplicate(Long productId) {
+        log.warn("!! Inventory duplicate with product id {} !!", productId);
+    }
 }

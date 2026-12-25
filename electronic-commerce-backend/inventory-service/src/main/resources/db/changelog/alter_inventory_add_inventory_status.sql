@@ -1,0 +1,1 @@
+ALTER TABLE inventory ADD COLUMN inventory_status VARCHAR(32);

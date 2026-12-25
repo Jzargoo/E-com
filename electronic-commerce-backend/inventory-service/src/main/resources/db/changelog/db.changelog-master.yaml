@@ -21,3 +21,10 @@ databaseChangeLog:
         changes:
             - sqlFile:
                   path: db/changelog/alter_inventory_add_status.sql
+
+    - changeSet:
+          id: 4
+          author: Jzargo
+          changes:
+              - sqlFile:
+                    path: db/changelog/alter_inventory_add_inventory_status.sql

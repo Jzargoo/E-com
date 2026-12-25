@@ -31,7 +31,12 @@ public class Inventory {
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    private Status status = Status.DEPLETED;
+    private InventoryStatus inventoryStatus = InventoryStatus.DEPLETED;
+
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private Status status = Status.PENDING;
+
 
     @OneToMany(targetEntity = Reservation.class, mappedBy = "inventory")
     @Builder.Default
@@ -42,7 +47,7 @@ public class Inventory {
         if (quantity <= 0) {
             throw new  IllegalArgumentException("Quantity must be greater than zero");
         } else if (this.quantity == 0) {
-            this.status = Status.POPULATED;
+            this.inventoryStatus = InventoryStatus.POPULATED;
         }
 
         this.quantity += quantity;
@@ -59,7 +64,7 @@ public class Inventory {
         this.quantity -= quantity;
 
         if  (this.quantity == 0) {
-            this.status = Status.DEPLETED;
+            this.inventoryStatus = InventoryStatus.DEPLETED;
         }
 
     }

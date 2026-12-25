@@ -1,14 +1,20 @@
 package com.jzargo.inventory.service;
 
+import com.jzargo.inventory.GlobalLogger;
 import com.jzargo.inventory.dto.ChangeStockDto;
+import com.jzargo.inventory.entity.Message;
+import com.jzargo.inventory.entity.MessageType;
 import com.jzargo.inventory.entity.Status;
 import com.jzargo.inventory.exception.InventoryAlreadyExistException;
 import com.jzargo.inventory.exception.InventoryHasReservationException;
 import com.jzargo.inventory.exception.InventoryNotFoundException;
 import com.jzargo.inventory.repository.InventoryRepository;
 import com.jzargo.inventory.entity.Inventory;
+import com.jzargo.inventory.repository.MessageRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
 
 
 @Service
@@ -16,19 +22,28 @@ import org.springframework.transaction.annotation.Transactional;
 public class InventoryServiceImpl implements InventoryService{
 
     private final InventoryRepository inventoryRepository;
+    private final MessageRepository messageRepository;
 
-    public InventoryServiceImpl(InventoryRepository inventoryRepository) {
+    public InventoryServiceImpl(InventoryRepository inventoryRepository, MessageRepository messageRepository) {
         this.inventoryRepository = inventoryRepository;
+        this.messageRepository = messageRepository;
     }
 
     @Override
     @Transactional
-    public void createInventory(Long productId, Integer shopId) throws InventoryAlreadyExistException {
+    public void createInventory(Long productId, Integer shopId, String messageId) throws InventoryAlreadyExistException {
 
         if (
                 inventoryRepository.existsByProductIdAndShopId(productId, shopId)
         ) {
             throw new InventoryAlreadyExistException();
+        }
+
+        if (
+                messageRepository.existsById(messageId)
+        ) {
+            GlobalLogger.logRepeatedMessage(messageId);
+            return;
         }
 
         Inventory inventory = Inventory.builder()
@@ -37,6 +52,14 @@ public class InventoryServiceImpl implements InventoryService{
                 .build();
 
         inventoryRepository.save(inventory);
+
+        messageRepository.save(
+                new Message(
+                      messageId,
+                      MessageType.COMMAND,
+                      LocalDateTime.now()
+                )
+        );
     }
 
     @Override
@@ -44,7 +67,7 @@ public class InventoryServiceImpl implements InventoryService{
     public ChangeStockDto addStock(ChangeStockDto request, Integer shopId) throws InventoryNotFoundException {
 
         Inventory inventory = inventoryRepository
-                .findByProductIdAndShopId(request.getProductId(), shopId)
+                .findByProductIdAndShopIdAndStatus(request.getProductId(), shopId, Status.ACTIVE)
                 .orElseThrow(
                         () -> new InventoryNotFoundException(
                                 "Inventory not found with id: " + request.getProductId())
@@ -69,7 +92,7 @@ public class InventoryServiceImpl implements InventoryService{
     public ChangeStockDto removeStock(ChangeStockDto request, Integer shopId) throws InventoryNotFoundException {
 
         Inventory inventory = inventoryRepository
-                .findByProductIdAndShopId(request.getProductId(), shopId)
+                .findByProductIdAndShopIdAndStatus(request.getProductId(), shopId, Status.ACTIVE)
                 .orElseThrow(
                         () -> new InventoryNotFoundException(
                                 "Inventory not found with id: " + request.getProductId())
@@ -90,23 +113,25 @@ public class InventoryServiceImpl implements InventoryService{
 
     @Override
     @Transactional
-    public void deleteInventory(Long productId, Integer shopId) throws InventoryHasReservationException {
+    public void deleteInventory(Long productId, Integer shopId, String messageId) {
 
-        try {
-
-            if (
-                    inventoryRepository.existsByProductIdAndShopId(productId, shopId)
-            ) {
-                throw new InventoryNotFoundException(
-                        "Inventory not found with id: " + productId + " or shop does not own to do that"
-                );
-            }
-
-            inventoryRepository.deleteById(productId);
-
-        } catch (Exception e){
-            throw new InventoryHasReservationException("Could not delete the inventory with id" + productId);
+        if (
+                messageRepository.existsById(messageId)
+        ) {
+            GlobalLogger.logRepeatedMessage(messageId);
+            return;
         }
+
+        inventoryRepository.deleteById(productId);
+
+        messageRepository.save(
+                new Message(
+                        messageId,
+                        MessageType.COMMAND,
+                        LocalDateTime.now()
+                )
+        );
+
     }
 
 }
