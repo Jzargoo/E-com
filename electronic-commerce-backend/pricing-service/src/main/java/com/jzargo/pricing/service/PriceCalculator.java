@@ -1,10 +1,10 @@
 package com.jzargo.pricing.service;
 
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 
 import java.math.BigDecimal;
 
-public interface PriceService {
+public interface PriceCalculator {
     BigDecimal calculatePrice( PromotionContext context);
 }

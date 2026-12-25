@@ -1,7 +1,7 @@
-package com.jzargo.pricing.entity.promotion.conditions;
+package com.jzargo.pricing.dto.promotion.conditions;
 
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -9,7 +9,7 @@ import java.util.Arrays;
 
 @Data
 @NoArgsConstructor
-public class AndPromotionCondition implements PromotionConditions {
+public final class AndPromotionCondition implements PromotionConditions {
     private PromotionConditions[] promotionConditions;
 
 

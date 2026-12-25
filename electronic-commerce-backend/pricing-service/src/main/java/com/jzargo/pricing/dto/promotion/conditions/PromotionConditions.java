@@ -1,9 +1,9 @@
-package com.jzargo.pricing.entity.promotion.conditions;
+package com.jzargo.pricing.dto.promotion.conditions;
 
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -48,7 +48,11 @@ import com.jzargo.pricing.dto.PromotionContext;
                 value = TruePromotionCondition.class
         )
 })
-@FunctionalInterface
-public interface PromotionConditions {
+public sealed interface PromotionConditions permits
+        TruePromotionCondition,  AndPromotionCondition,
+        FalsePromotionCondition, OrPromotionCondition,
+        ItemCartQuantityPromotionCondition, MinOrderAmountPromotionCondition,
+        ItemProductPromotionCondition, UserSegmentPromotionCondition,
+        ItemShopQuantityPromotionCondition {
     boolean checkCondition(PromotionContext promotionContext);
 }

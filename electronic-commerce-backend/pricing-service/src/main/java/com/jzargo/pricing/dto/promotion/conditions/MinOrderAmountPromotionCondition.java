@@ -1,6 +1,6 @@
-package com.jzargo.pricing.entity.promotion.conditions;
+package com.jzargo.pricing.dto.promotion.conditions;
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class MinOrderAmountPromotionCondition implements PromotionConditions{
+public final class MinOrderAmountPromotionCondition implements PromotionConditions{
     private BigDecimal minOrderAmount;
 
     @Override

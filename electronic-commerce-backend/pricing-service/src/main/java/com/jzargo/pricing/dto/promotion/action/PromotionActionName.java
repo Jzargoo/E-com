@@ -1,4 +1,4 @@
-package com.jzargo.pricing.entity.promotion.action;
+package com.jzargo.pricing.dto.promotion.action;
 
 import lombok.AccessLevel;
 import lombok.Data;

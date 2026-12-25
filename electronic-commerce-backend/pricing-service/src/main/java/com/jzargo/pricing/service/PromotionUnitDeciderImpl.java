@@ -1,7 +1,9 @@
 package com.jzargo.pricing.service;
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import com.jzargo.pricing.entity.*;
+import com.jzargo.pricing.entity.campaign.Campaign;
+import com.jzargo.pricing.entity.campaign.CampaignEnrollment;
 import com.jzargo.pricing.entity.promotion.ProductPromotionTarget;
 import com.jzargo.pricing.entity.promotion.Promotion;
 import com.jzargo.pricing.entity.promotion.ShopPromotionTarget;

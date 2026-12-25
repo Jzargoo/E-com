@@ -1,9 +1,9 @@
-package com.jzargo.pricing.entity.promotion.action;
+package com.jzargo.pricing.dto.promotion.action;
 
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 
 import java.math.BigDecimal;
 
@@ -18,7 +18,8 @@ import java.math.BigDecimal;
         @JsonSubTypes.Type(name = PromotionActionName.PERCENTAGE_ACTION,  value = PercentagePromotionAction.class)
 
 })
-@FunctionalInterface
-public interface PromotionAction {
+public sealed interface PromotionAction permits
+    ChainedPromotionAction, FixedPromotionAction, PercentagePromotionAction
+{
     BigDecimal calculatePromotionPrice(BigDecimal price, PromotionContext context);
 }

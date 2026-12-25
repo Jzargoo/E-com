@@ -1,18 +1,15 @@
-package com.jzargo.pricing.entity.promotion.action;
+package com.jzargo.pricing.dto.promotion.action;
 
 
-import com.jzargo.pricing.dto.PromotionContext;
-import lombok.AllArgsConstructor;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.Arrays;
 
 @Data
 @NoArgsConstructor
-public class ChainedPromotionAction implements PromotionAction {
+public final class ChainedPromotionAction implements PromotionAction {
     private PromotionAction[] actions;
 
     public ChainedPromotionAction(PromotionAction... actions) {

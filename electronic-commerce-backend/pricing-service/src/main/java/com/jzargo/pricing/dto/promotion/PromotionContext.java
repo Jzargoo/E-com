@@ -1,5 +1,8 @@
-package com.jzargo.pricing.dto;
+package com.jzargo.pricing.dto.promotion;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Null;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,10 +16,15 @@ import java.util.List;
 @Data
 public class PromotionContext {
 
+    @NotNull
+    @NotEmpty
     private List<PricingItem> items;
+    @Null(message = "Unknown properties")
     private UserContext user;
+    @Null(message = "Unknown property")
     private LocalTime time;
     private Long activePromoCodeId;
+    @Null(message = "Unknown property")
     private BigDecimal actualPrice;
 
     public Integer getAllItemsQuantity() {

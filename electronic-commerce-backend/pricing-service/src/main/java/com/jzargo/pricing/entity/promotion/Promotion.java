@@ -1,12 +1,12 @@
 package com.jzargo.pricing.entity.promotion;
 
 
-import com.jzargo.pricing.dto.PromotionContext;
-import com.jzargo.pricing.entity.Campaign;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
+import com.jzargo.pricing.entity.campaign.Campaign;
 import com.jzargo.pricing.entity.Status;
-import com.jzargo.pricing.entity.promotion.action.PromotionAction;
-import com.jzargo.pricing.entity.promotion.conditions.PromotionConditions;
-import com.jzargo.pricing.entity.promotion.conditions.TruePromotionCondition;
+import com.jzargo.pricing.dto.promotion.action.PromotionAction;
+import com.jzargo.pricing.dto.promotion.conditions.PromotionConditions;
+import com.jzargo.pricing.dto.promotion.conditions.TruePromotionCondition;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;

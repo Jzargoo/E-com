@@ -1,6 +1,6 @@
 package com.jzargo.pricing.service;
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import com.jzargo.pricing.entity.promotion.Promotion;
 
 import java.math.BigDecimal;

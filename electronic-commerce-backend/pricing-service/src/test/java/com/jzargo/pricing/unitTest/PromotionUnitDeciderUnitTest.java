@@ -1,16 +1,15 @@
 package com.jzargo.pricing.unitTest;
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import com.jzargo.pricing.entity.BasePriceHistory;
 import com.jzargo.pricing.entity.ProductInfo;
 import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.ProductPromotionTarget;
 import com.jzargo.pricing.entity.promotion.Promotion;
-import com.jzargo.pricing.entity.promotion.action.ChainedPromotionAction;
-import com.jzargo.pricing.entity.promotion.action.FixedPromotionAction;
-import com.jzargo.pricing.entity.promotion.action.PercentagePromotionAction;
-import com.jzargo.pricing.entity.promotion.conditions.FalsePromotionCondition;
-import com.jzargo.pricing.repository.BasePriceHistoryRepository;
+import com.jzargo.pricing.dto.promotion.action.ChainedPromotionAction;
+import com.jzargo.pricing.dto.promotion.action.FixedPromotionAction;
+import com.jzargo.pricing.dto.promotion.action.PercentagePromotionAction;
+import com.jzargo.pricing.dto.promotion.conditions.FalsePromotionCondition;
 import com.jzargo.pricing.repository.ProductInfoRepository;
 import com.jzargo.pricing.repository.ProductPromotionTargetRepository;
 import com.jzargo.pricing.service.PromotionUnitDeciderImpl;

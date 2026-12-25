@@ -1,6 +1,6 @@
 package com.jzargo.pricing.validator;
 
-import com.jzargo.pricing.entity.promotion.conditions.*;
+import com.jzargo.pricing.dto.promotion.conditions.*;
 import jakarta.validation.ValidationException;
 
 import java.math.BigDecimal;

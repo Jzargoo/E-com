@@ -1,12 +1,11 @@
 package com.jzargo.pricing.service;
 
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
+import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.promoCode.ActivePromoCode;
 import com.jzargo.pricing.entity.promotion.Promotion;
 import com.jzargo.pricing.repository.ActivePromoCodeRepository;
-import com.jzargo.pricing.repository.PromoCodeRepository;
-import com.jzargo.pricing.repository.RedemptionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,7 +18,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class PriceServiceImpl implements PriceService {
+public class PriceCalculatorImpl implements PriceCalculator {
 
     private final PromotionUnitDecider decider;
     private final ActivePromoCodeRepository activePromoCodeRepository;
@@ -49,9 +48,10 @@ public class PriceServiceImpl implements PriceService {
 
     private BigDecimal calculateLayer2(PromotionContext context, Layer1Result result) {
 
-        Optional<ActivePromoCode> activePromoCode = activePromoCodeRepository.findByIdAndUserId(
+        Optional<ActivePromoCode> activePromoCode = activePromoCodeRepository.findByIdAndUserIdAndStatus(
                     context.getActivePromoCodeId(),
-                    context.getUser().getId()
+                    context.getUser().getId(),
+                    Status.ACTIVE
                 );
 
         if (activePromoCode.isEmpty()) {

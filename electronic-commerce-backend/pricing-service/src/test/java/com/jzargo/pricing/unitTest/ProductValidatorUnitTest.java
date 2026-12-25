@@ -1,6 +1,6 @@
 package com.jzargo.pricing.unitTest;
 
-import com.jzargo.pricing.entity.promotion.conditions.*;
+import com.jzargo.pricing.dto.promotion.conditions.*;
 import com.jzargo.pricing.validator.PromotionConditionValidator;
 import jakarta.validation.ValidationException;
 import org.junit.jupiter.api.Nested;

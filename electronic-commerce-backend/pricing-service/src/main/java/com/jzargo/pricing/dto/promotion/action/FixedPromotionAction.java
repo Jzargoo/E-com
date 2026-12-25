@@ -1,17 +1,15 @@
-package com.jzargo.pricing.entity.promotion.action;
+package com.jzargo.pricing.dto.promotion.action;
 
-import com.jzargo.pricing.dto.PromotionContext;
+import com.jzargo.pricing.dto.promotion.PromotionContext;
 import jakarta.validation.ValidationException;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
-public class FixedPromotionAction implements PromotionAction {
+public final class FixedPromotionAction implements PromotionAction {
     private BigDecimal promotionPrice;
     private BigDecimal floorPrice;
 
