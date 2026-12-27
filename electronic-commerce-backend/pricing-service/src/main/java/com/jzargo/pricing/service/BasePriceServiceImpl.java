@@ -55,11 +55,6 @@ public class BasePriceServiceImpl implements BasePriceService {
                         .createdAt(Instant.now())
                         .build()
         );
-
-        GlobalLogger.logCreatedCommand(
-                command.getProductId()
-        );
-
     }
 
     @Override
@@ -79,10 +74,5 @@ public class BasePriceServiceImpl implements BasePriceService {
                         .createdAt(Instant.now())
                         .build()
         );
-
-        GlobalLogger.logCreatedCommand(
-                command.getProductId()
-        );
-
     }
 }

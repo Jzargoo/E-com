@@ -39,4 +39,14 @@ public class SagaProductEntity {
     @Enumerated(value = EnumType.STRING)
     @Builder.Default
     private SagaStatus status = SagaStatus.PROCESSING;
+
+    public void setStep(SagaStep step){
+        this.step = step;
+
+        if (step == SagaStep.FINISHED){
+            this.status = SagaStatus.COMPLETED;
+        } else if (step == SagaStep.FAILED) {
+            this.status = SagaStatus.FAILED;
+        }
+    }
 }

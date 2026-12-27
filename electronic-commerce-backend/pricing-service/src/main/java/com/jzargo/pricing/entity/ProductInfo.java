@@ -14,7 +14,6 @@ import java.util.List;
 @AllArgsConstructor
 public class ProductInfo {
     @Id
-    @Column(name = "id")
     private Long productId;
 
     @Column(name = "shop_id")

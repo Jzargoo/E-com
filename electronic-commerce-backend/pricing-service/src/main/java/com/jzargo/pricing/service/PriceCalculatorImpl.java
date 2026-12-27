@@ -5,6 +5,7 @@ import com.jzargo.pricing.dto.promotion.PromotionContext;
 import com.jzargo.pricing.entity.Status;
 import com.jzargo.pricing.entity.promotion.promoCode.ActivePromoCode;
 import com.jzargo.pricing.entity.promotion.Promotion;
+import com.jzargo.pricing.helper.GlobalLogger;
 import com.jzargo.pricing.repository.ActivePromoCodeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -41,6 +42,8 @@ public class PriceCalculatorImpl implements PriceCalculator {
     @Override
     public BigDecimal calculatePrice(PromotionContext context) {
 
+        GlobalLogger.logStartingProcessing("calculating price");
+
         Layer1Result result = calculateLayer1(context); // shop-level/product-level/campaigns
 
         return calculateLayer2(context, result);
@@ -56,6 +59,8 @@ public class PriceCalculatorImpl implements PriceCalculator {
 
         if (activePromoCode.isEmpty()) {
 
+            GlobalLogger.finishProcessing("calculating price from the layer 2 (promo is not found)");
+
             return result.subtotalAfterLayer1();
 
         } else {
@@ -68,9 +73,14 @@ public class PriceCalculatorImpl implements PriceCalculator {
 
             if (promotion.getConditions().checkCondition(context)) {
 
+                GlobalLogger.finishProcessing("calculating price from the layer 2 (promo is applied)");
+
                 return promotion.getActions().calculatePromotionPrice(result.subtotalAfterLayer1(), context);
 
             } else {
+
+                GlobalLogger.finishProcessing("calculating price from the layer 2 (promo is not satisfied)");
+
                 return  result.subtotalAfterLayer1();
             }
 
@@ -115,7 +125,8 @@ public class PriceCalculatorImpl implements PriceCalculator {
             totalPrice = totalPrice.add(pricedItem.lineAmountAfterLayer1());
         }
 
+        GlobalLogger.finishProcessing("calculated price from the layer 1: " + totalPrice);
+
         return new Layer1Result(pricedItems, totalPrice);
     }
-
 }

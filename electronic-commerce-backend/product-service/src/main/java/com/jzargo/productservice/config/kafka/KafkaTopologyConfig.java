@@ -24,6 +24,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.annotation.EnableKafkaStreams;
 import org.springframework.kafka.support.serializer.JacksonJsonSerde;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 
@@ -125,14 +126,23 @@ public class KafkaTopologyConfig {
 
                                 var productId = record.value().getProductId();
 
+                                String commandClass = record.value().getClass().getSimpleName();
+
+                                String rawIdempotencyKey = String.join(":",
+                                        String.valueOf(productId),
+                                        commandClass
+                                );
+
+                                String idempotencyId = UUID.nameUUIDFromBytes(rawIdempotencyKey.getBytes(StandardCharsets.UTF_8)).toString();
+
                                 record.headers()
                                         .add(
                                                 StreamCustomHeaders.IDEMPOTENCY_KEY,
-                                                UUID.randomUUID().toString().getBytes()
+                                                idempotencyId.getBytes(StandardCharsets.UTF_8)
                                         )
                                         .add(
                                                 StreamCustomHeaders.CLASSID_KEY,
-                                                record.getClass().getName().getBytes()
+                                                record.value().getClass().getName().getBytes()
                                         )
                                         .add(
                                                 StreamCustomHeaders.SAGA_ID_KEY,

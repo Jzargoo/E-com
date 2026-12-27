@@ -21,7 +21,7 @@ import java.time.Instant;
 @Slf4j
 @Transactional
 @KafkaListener(
-        topics = "#{@kafkaPropertyStorage.topics.productCreateSaga.name}",
+        topics = "#{@kafkaPropertyStorage.topics.productEventsTopic.name}",
         groupId = "#{@kafkaPropertyStorage.groupId}"
 )
 @Component

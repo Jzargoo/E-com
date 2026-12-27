@@ -72,10 +72,10 @@ public class PromotionServiceIntegrationTest {
                 new DiscountCreateAndUpdateDto(
                         action,
                         new TruePromotionCondition(),
-                        1L,
                         1,
-                        Instant.now().plusSeconds(36000),
                         new BigDecimal(1900),
+                        1L,
+                        Instant.now().plusSeconds(36000),
                         PromotionType.PRODUCT_LEVEL
                 ),
                 1
@@ -112,10 +112,10 @@ public class PromotionServiceIntegrationTest {
                 new DiscountCreateAndUpdateDto(
                         action,
                         new TruePromotionCondition(),
-                        1L,
                         1,
-                        Instant.now().plusSeconds(36000),
                         new BigDecimal(1900),
+                        1L,
+                        Instant.now().plusSeconds(36000),
                         PromotionType.SHOP_LEVEL
                 ),
                 1

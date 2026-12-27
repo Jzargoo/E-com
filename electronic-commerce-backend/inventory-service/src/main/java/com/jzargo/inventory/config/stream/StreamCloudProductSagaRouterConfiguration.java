@@ -17,7 +17,7 @@ import static com.jzargo.core.StreamCustomHeaders.CLASSID_KEY;
 public class StreamCloudProductSagaRouterConfiguration {
 
     @Bean
-    public MessageRoutingCallback commandRouter() {
+    public MessageRoutingCallback messageRoutingCallback() {
         return new MessageRoutingCallback() {
             @Override
             public String routingResult(Message<?> message) {

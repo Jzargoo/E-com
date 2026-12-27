@@ -14,10 +14,10 @@ import org.apache.kafka.streams.kstream.KStream;
 import org.apache.kafka.streams.processor.api.FixedKeyProcessor;
 import org.apache.kafka.streams.processor.api.FixedKeyProcessorContext;
 import org.apache.kafka.streams.processor.api.FixedKeyRecord;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
@@ -25,7 +25,6 @@ import java.util.function.Function;
 @Configuration
 @Slf4j
 @RequiredArgsConstructor
-@ConditionalOnBooleanProperty("spring.cloud.stream.enabled")
 public class PriceStreamCommandResponses {
 
     private final ObjectMapper objectMapper;
@@ -38,7 +37,7 @@ public class PriceStreamCommandResponses {
                 .filter((key, value) -> value != null && !value.isBlank())
 
                 .peek((key, value) ->
-                        log.info("Caught a message from Debezium with key: {}", key))
+                        log.info("Caught a message from Debezium"))
 
                 .mapValues(
                         value -> {
@@ -92,10 +91,20 @@ public class PriceStreamCommandResponses {
 
                                 Long productId = record.value().getProductId();
 
+                                String commandClass = record.value().getClass().getSimpleName();
+
+                                String rawIdempotencyKey = String.join(":",
+                                        String.valueOf(productId),
+                                        commandClass
+                                );
+
+                                String idempotencyId = UUID.nameUUIDFromBytes(rawIdempotencyKey.getBytes(StandardCharsets.UTF_8)).toString();
+
+
                                 record.headers()
                                         .add(StreamCustomHeaders.SAGA_ID_KEY, productId.toString().getBytes())
-                                        .add(StreamCustomHeaders.CLASSID_KEY, record.getClass().getName().getBytes())
-                                        .add(StreamCustomHeaders.IDEMPOTENCY_KEY, UUID.randomUUID().toString().getBytes());
+                                        .add(StreamCustomHeaders.CLASSID_KEY, record.value().getClass().getName().getBytes())
+                                        .add(StreamCustomHeaders.IDEMPOTENCY_KEY, idempotencyId.getBytes(StandardCharsets.UTF_8));
 
                                 context.forward(record);
                             }
@@ -111,7 +120,7 @@ public class PriceStreamCommandResponses {
                 DebeziumParser.getOperationByRoot(value).equalsIgnoreCase("d")
         ) {
 
-            Number number = (Number) DebeziumParser.getBeforeByRoot(value).get("id");
+            Number number = (Number) DebeziumParser.getBeforeByRoot(value).get("product_id");
 
             return new KeyValue<>(
                     number.toString(), new PricingCompensationCommandResponse(number.longValue(), "Pricing was compensated")
@@ -119,7 +128,7 @@ public class PriceStreamCommandResponses {
 
         }  else {
 
-            Number number = (Number) DebeziumParser.getBeforeByRoot(value).get("id");
+            Number number = (Number) DebeziumParser.getAfterByRoot(value).get("product_id");
 
             return new KeyValue<>(
                     number.toString(), new PricingCommandResponse(number.longValue())

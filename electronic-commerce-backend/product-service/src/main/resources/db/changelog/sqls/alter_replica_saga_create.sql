@@ -1,0 +1,1 @@
+ALTER TABLE public.saga_product_entities REPLICA IDENTITY FULL;

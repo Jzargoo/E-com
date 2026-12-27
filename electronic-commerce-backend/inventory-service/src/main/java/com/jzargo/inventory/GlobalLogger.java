@@ -28,4 +28,8 @@ public class GlobalLogger {
     public static void logInventoryDuplicate(Long productId) {
         log.warn("!! Inventory duplicate with product id {} !!", productId);
     }
+
+    public static void logCaughtMessage(String key) {
+        log.warn("Caught a message with key {}", key);
+    }
 }

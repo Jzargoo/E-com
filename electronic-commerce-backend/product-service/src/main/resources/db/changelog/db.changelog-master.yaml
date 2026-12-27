@@ -39,3 +39,9 @@ databaseChangeLog:
       changes:
         - sqlFile:
             path: db/changelog/sqls/add_expiration_saga.sql
+  - changeSet:
+      id: 5
+      author: Jzargo
+      changes:
+        - sqlFile:
+            path: db/changelog/sqls/alter_replica_saga_create.sql

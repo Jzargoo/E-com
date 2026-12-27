@@ -1,5 +1,6 @@
 {
   "name": "product-service-connector",
+
   "config": {
     "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
     "tasks.max": "1",
@@ -12,8 +13,11 @@
     "plugin.name": "pgoutput",
     "slot.name": "product_service_slot",
     "publication.name": "product_service_publication",
+    "publication.autocreate.mode": "filtered",
     "topic.prefix": "productdbserver1",
     "topic.creation.enable": "true",
+    "topic.creation.default.replication.factor": "2",
+    "topic.creation.default.partitions": "4",
     "schema.history.internal.kafka.bootstrap.servers": "kafka1:9092",
     "schema.history.internal.kafka.topic": "schema-changes.product-service",
     "decimal.handling.mode": "double"

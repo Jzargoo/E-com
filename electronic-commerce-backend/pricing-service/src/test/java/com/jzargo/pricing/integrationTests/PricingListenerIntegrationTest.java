@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 
 @SpringBootTest
@@ -90,7 +91,7 @@ public class PricingListenerIntegrationTest {
 		input.send(message);
 
 		Awaitility.await().untilAsserted(
-				() -> verify(messageRepository).save(any())
+				() -> verify(messageRepository, atLeastOnce()).save(any())
 		);
 
 		Assertions.assertTrue(
@@ -134,7 +135,7 @@ public class PricingListenerIntegrationTest {
 		input.send(message);
 
 		Awaitility.await().untilAsserted(
-				() -> verify(messageRepository).save(any())
+				() -> verify(messageRepository, atLeastOnce()).save(any())
 		);
 
 		Assertions.assertTrue(
@@ -146,7 +147,7 @@ public class PricingListenerIntegrationTest {
 		);
 
 		Assertions.assertFalse(
-				basePriceHistoryRepository.existsByProductInfo_Id(save.getId())
+				basePriceHistoryRepository.existsByProductInfo_ProductId(save.getProductId())
 		);
 	}
 

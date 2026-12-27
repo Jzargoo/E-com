@@ -2,9 +2,6 @@ server:
   port: 0
 
 spring:
-  cloud:
-    function:
-      definition: processPricingCommand
   application:
     name: pricing-service
   profiles:
@@ -12,8 +9,6 @@ spring:
   config:
     import: optional:configserver:http://localhost:8888
 
-security:
-  enabled: false
 logging:
   level:
     com.jzargo.pricing: TRACE

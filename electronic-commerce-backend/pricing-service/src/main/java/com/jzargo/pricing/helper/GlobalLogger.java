@@ -17,4 +17,11 @@ public class GlobalLogger {
         log.debug("Caught an unknown message");
     }
 
+    public static void logStartingProcessing(String action) {
+        log.debug("Starting processing: {}", action);
+    }
+
+    public static void finishProcessing(String action) {
+        log.info("Finished processing {}", action);
+    }
 }

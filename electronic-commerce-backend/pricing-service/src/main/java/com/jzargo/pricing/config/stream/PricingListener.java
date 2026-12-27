@@ -23,6 +23,10 @@ public class PricingListener {
     Consumer<Message<PricingCommand>> processPricingCommand() {
         return pricingCommand -> {
 
+            GlobalLogger.logStartingProcessing(
+                    "pricing command with product id " + pricingCommand.getPayload().getProductId()
+            );
+
             String ik = new String(
                     (byte[]) Objects.requireNonNull(
                             pricingCommand.getHeaders().get(StreamCustomHeaders.IDEMPOTENCY_KEY)
@@ -32,12 +36,20 @@ public class PricingListener {
             PricingCommand payload = pricingCommand.getPayload();
 
             basePriceService.publishBasePrice(payload, ik);
+
+            GlobalLogger.logCreatedCommand(
+                    pricingCommand.getPayload().getProductId()
+            );
         };
     }
 
     @Bean
     Consumer<Message<PricingCompensationCommand>> processPricingCompensationCommand() {
         return pricingCompensationCommand -> {
+
+            GlobalLogger.logStartingProcessing(
+                    "compensation pricing command with product id " + pricingCompensationCommand.getPayload().getProductId()
+            );
 
             String ik = new String(
                     (byte[]) Objects.requireNonNull(
@@ -48,6 +60,8 @@ public class PricingListener {
             PricingCompensationCommand payload = pricingCompensationCommand.getPayload();
 
             basePriceService.compensateBasePrice(payload, ik);
+
+            GlobalLogger.finishProcessing("compensation pricing command with product id " + payload.getProductId());
         };
     }
 
